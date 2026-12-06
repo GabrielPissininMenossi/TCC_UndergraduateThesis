@@ -1,6 +1,6 @@
 % Fluxo do trabalho (pesquisa): da coleta dos repositórios ao treinamento do modelo.
 % Preenchimento = quem executa a etapa: lima = Python, ciano = Java + Neo4j.
-% A barra lavanda é o sistema web em Go, que orquestra e interliga todas as etapas.
+% A barra lavanda é o sistema web em Go, que orquestra e interliga todas as etapas, exceto a busca no GitHub.
 \begin{tikzpicture}[node distance=0.3cm]
   % etapas
   \node[etapa=cLima, text width=2.15cm, minimum height=2.05cm] (c1)
@@ -18,7 +18,7 @@
   \foreach \a/\b in {c1/c2, c2/c3, c3/c4, c4/c5, c5/c6} \draw[seta] (\a) -- (\b);
   \foreach \n [count=\i] in {c1, c2, c3, c4, c5, c6}
     \node[numero] at ($(\n.north west)+(1pt,1pt)$) {\i};
-  % sistema web em Go: orquestra e interliga todas as etapas
+  % sistema web em Go: orquestra e interliga todas as etapas, exceto a busca no GitHub
   \node[orquestrador, fit={($(c1.south west)+(0,-0.75)$) ($(c6.south east)+(0,-1.55)$)}] (go) {};
   \node[font=\scriptsize, align=center] at (go.center)
     {\textbf{Sistema web em Go}\\[1pt]orquestra as etapas, acompanha o andamento e guarda os resultados};
