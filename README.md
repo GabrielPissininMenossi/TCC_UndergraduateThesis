@@ -4,7 +4,7 @@ Its the versioning of my TCC (pt. br. trabalho de conclusão de curso), or for t
 
 ---
 
-## Files that contains in the repository 
+## Files that contains in the repository
 
 - A directory containing the images that were used
 - The main .tex file - the paper

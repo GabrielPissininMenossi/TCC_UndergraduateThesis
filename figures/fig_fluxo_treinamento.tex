@@ -1,0 +1,91 @@
+% Fluxo do treinamento do modelo de risco no sistema web, resumido do fluxograma de TCC_Artigo/fluxos.
+% O número de cada faixa é o da etapa na Figura do fluxo do trabalho.
+\begin{tikzpicture}
+% -------------------------------------------------------------------- Pedido e coleta
+\def\t{0}
+\ffaixa{\t}{2.0}{cLavanda}{1}{Pedido e coleta}{tela web e Go}
+\fe{inicio}{1}{\t-0.85}{Início: pedido\\na tela}
+\fp{confere}{2}{\t-0.85}{cLavanda}{Confere o pedido}{lista, git, Java, Neo4j e Python}
+\fd{pronto}{3}{\t-0.85}{Tudo\\pronto?}
+\fp{lista}{4}{\t-0.85}{cLavanda}{Lê a lista}{984 com Spring, sem os já prontos}
+\fp{clona}{5}{\t-0.85}{cLavanda}{Faz o clone}{três por vez, só o último \emph{commit}}
+\fp{pede}{6}{\t-0.85}{cLavanda}{Pede a análise}{ao Java, um projeto por vez}
+\node[fnota] (andamento) at ({0.5*(\fcol{1}+\fcol{2})+0.2},\t-1.7) {\textbf{Andamento:} a tela acompanha e pode cancelar};
+\node[fextremo, anchor=west] (semcondicao) at ({\fcol{3}+0.25},\t-1.72) {Fim: mostra o que falta};
+\node[fconector] (a1) at ({\fcol{5}},\t-1.72) {A};
+\draw[fseta] (inicio) -- (confere);
+\draw[fseta] (confere) -- (pronto);
+\draw[fseta] (pronto) -- node[frotulo, above] {sim} (lista);
+\draw[fseta] (pronto.south) -- node[frotulo, left, pos=0.4] {não} (pronto.south |- semcondicao.west) -- (semcondicao.west);
+\draw[fseta] (lista) -- (clona);
+\draw[fseta] (clona) -- (pede);
+\draw[fseta] (a1) -- (clona);
+
+% ------------------------------------------------------------ Análise, grafo e regras
+\def\t{-2.3}
+\ffaixa{\t}{2.0}{cCiano}{2--4}{Análise, grafo e regras}{Java e Neo4j}
+\fp{codigo}{1}{\t-0.85}{cCiano}{Lê o código}{JavaParser e Symbol Solver montam a AST}
+\fp{grafo}{2}{\t-0.85}{cCiano}{Monta o grafo}{no Neo4j, em lotes de 2.000 operações}
+\fp{regras}{3}{\t-0.85}{cCiano}{Aplica as regras}{29 consultas Cypher de MVC e Singleton}
+\fp{mede}{4}{\t-0.85}{cCiano}{Mede e exporta}{métricas de cada pacote e o grafo; limpa o Neo4j}
+\fp{apaga}{5}{\t-0.85}{cLavanda}{Apaga o clone}{e registra o resultado}
+\fd{falta}{6}{\t-0.85}{Falta\\algum?}
+\node[fconector] (a2) at ({\fcol{6}},\t-1.72) {A};
+\draw[fseta] (pede.south) -- (pede.south |- 0,-2.15) -| (codigo.north);
+\draw[fseta] (codigo) -- (grafo);
+\draw[fseta] (grafo) -- (regras);
+\draw[fseta] (regras) -- (mede);
+\draw[fseta] (mede) -- (apaga);
+\draw[fseta] (apaga) -- (falta);
+\draw[fseta] (falta) -- node[frotulo, right] {sim} (a2);
+
+% ------------------------------------------------------------------- Índice de risco
+\def\t{-4.6}
+\ffaixa{\t}{1.45}{cLima}{5}{Índice de risco}{Python}
+\fp{pedetreino}{1}{\t-0.725}{cLavanda}{Pede o treino}{ao Python, com a pasta do corpus}
+\fp{metricas}{2}{\t-0.725}{cLima}{Lê as métricas}{de cada pacote, em todos os grafos}
+\fp{indice}{3}{\t-0.725}{cLima}{Calcula o índice}{média das cinco medidas normalizadas}
+\fp{rotula}{4}{\t-0.725}{cLima}{Rotula os pacotes}{o terço de cima (\textit{r} ≥ 0,00462) é ALTO RISCO}
+\fp{tabela}{5}{\t-0.725}{cLima}{Grava a tabela}{uma linha por pacote: 65.139}
+\draw[fseta] (falta.east) -- ++(0.22,0) -- node[frotulo, left, pos=0.55] {não} (16.17,-4.45) -| (pedetreino.north);
+\draw[fseta] (pedetreino) -- (metricas);
+\draw[fseta] (metricas) -- (indice);
+\draw[fseta] (indice) -- (rotula);
+\draw[fseta] (rotula) -- (tabela);
+
+% ----------------------------------------------------------------------- Treinamento
+\def\t{-6.35}
+\ffaixa{\t}{1.45}{cLima}{6}{Treinamento}{Python}
+\fp{divide}{1}{\t-0.725}{cLima}{Divide os projetos}{685, 146 e 147, com a semente 42}
+\fp{medidas}{2}{\t-0.725}{cLima}{Mede os pacotes}{as 11 medidas da Tabela~\ref{tab:medidas}}
+\fp{ajusta}{3}{\t-0.725}{cLima}{Ajusta a regressão}{600 épocas, taxa de 0,08 e L2 de 0,01}
+\fp{limiar}{4}{\t-0.725}{cLima}{Escolhe o limiar}{maior recall com precisão ≥ 80\%: 0,356}
+\fp{salva}{5}{\t-0.725}{cLima}{Grava o modelo}{pesos, médias, desvios e limiar}
+\fp{avalia}{6}{\t-0.725}{cLima}{Avalia no teste}{acurácia de 90,2\%, recall de 97,6\% e PR-AUC de 98,1\%}
+\draw[fseta] (tabela.south) -- (tabela.south |- 0,-6.2) -| (divide.north);
+\draw[fseta] (divide) -- (medidas);
+\draw[fseta] (medidas) -- (ajusta);
+\draw[fseta] (ajusta) -- (limiar);
+\draw[fseta] (limiar) -- (salva);
+\draw[fseta] (salva) -- (avalia);
+
+% -------------------------------------------------------------------------- Ativação
+\def\t{-8.1}
+\ffaixa{\t}{2.0}{cLavanda}{}{Ativação}{Go, tela web e Python}
+\fp{recebe}{1}{\t-0.85}{cLavanda}{Lê o resultado}{do Python, ao fim do treino}
+\fp{compara}{2}{\t-0.85}{cTela}{Compara na tela}{o modelo novo e o que está em uso}
+\fd{ativa}{3}{\t-0.85}{A pessoa\\ativa?}
+\fp{pedeativa}{4}{\t-0.85}{cLavanda}{Pede a ativação}{após uma segunda confirmação}
+\fp{troca}{5}{\t-0.85}{cLima}{Troca o modelo}{guarda o anterior e copia o novo}
+\fe{fim}{6}{\t-0.85}{Fim: as análises\\usam o novo}
+\node[fextremo, anchor=east] (fimsem) at ({\fcol{3}-0.25},\t-1.72) {Fim: segue o modelo em uso};
+\draw[fseta] (avalia.south) -- (avalia.south |- 0,-7.95) -| (recebe.north);
+\draw[fseta] (recebe) -- (compara);
+\draw[fseta] (compara) -- (ativa);
+\draw[fseta] (ativa) -- node[frotulo, above] {sim} (pedeativa);
+\draw[fseta] (ativa.south) -- node[frotulo, right, pos=0.4] {não} (ativa.south |- fimsem.east) -- (fimsem.east);
+\draw[fseta] (pedeativa) -- (troca);
+\draw[fseta] (troca) -- (fim);
+
+\flegenda{-10.22}{\famostra{cTela}tela web\quad\famostra{cLavanda}Go\quad\famostra{cCiano}Java e Neo4j\quad\famostra{cLima}Python}
+\end{tikzpicture}

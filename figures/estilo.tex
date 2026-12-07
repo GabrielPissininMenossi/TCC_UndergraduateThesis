@@ -1,0 +1,98 @@
+% Letras, cores e estilos do artigo e das figuras.
+% Usado pelo main.tex e pelo script que gera o Word e o ODT (TCC_Artigo/analises/08_colloquium.py),
+% para que as figuras saiam iguais nas três versões.
+
+% Letras: as da revista, com as mesmas larguras das que o Word usa
+\usepackage{unicode-math}                 % carrega o fontspec
+\setmainfont{Liberation Serif}            % Times New Roman
+\setsansfont{Carlito}                     % Calibri, a letra do cabeçalho da revista
+\setmonofont{Liberation Mono}             % Courier New
+\setmathfont{TeX Gyre Termes Math}        % símbolos matemáticos no desenho da Times
+\frenchspacing                            % sem espaço extra depois de ponto e dois-pontos, como no Word
+
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,shapes.misc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18, every axis/.append style={font=\footnotesize}}
+\pgfkeys{/pgf/number format/.cd, use comma, 1000 sep={.}}
+
+% Paleta das figuras: cada cor é de quem executa a etapa
+\definecolor{cLima}{HTML}{D4FC83}    % Python
+\definecolor{cCiano}{HTML}{83EAE7}   % Java + Neo4j
+\definecolor{cLavanda}{HTML}{C5C8FF} % Go
+\definecolor{cCeu}{HTML}{38BAFF}     % dados e ligações
+\definecolor{cAnil}{HTML}{395CFF}    % contornos, setas e números
+\colorlet{cTela}{cLavanda!38}        % tela web (JavaScript), servida pelo Go
+
+% Largura útil dentro da borda das figuras (o texto tem 17 cm)
+\newlength{\largurautil}
+\setlength{\largurautil}{16cm}
+
+% Gráficos em tons de cinza, como a revista pede: dentro de um grupo, cada cor da paleta vira um cinza.
+% Os esquemas (fluxos) continuam coloridos.
+\newcommand{\paletacinza}{%
+  \colorlet{cAnil}{black!85}\colorlet{cCeu}{black!55}\colorlet{cCiano}{black!30}%
+  \colorlet{cLavanda}{black!12}\colorlet{cLima}{white}}
+
+\tikzset{
+  etapa/.style={draw=cAnil, line width=0.8pt, rounded corners=3pt, fill=#1, text width=1.9cm,
+                minimum height=1.75cm, align=center, inner sep=3pt, font=\scriptsize,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  numero/.style={circle, fill=cAnil, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=11pt},
+  seta/.style={-{Stealth[length=5pt]}, line width=0.9pt, cAnil},
+  conexao/.style={densely dashed, line width=0.7pt, cCeu, {Circle[length=3pt]}-{Circle[length=3pt]}},
+  orquestrador/.style={draw=cAnil, line width=0.8pt, rounded corners=3pt, fill=cLavanda, inner sep=0pt,
+                       font=\scriptsize, align=center},
+}
+
+% Fluxos de mineração, treinamento e análise: versão curta dos fluxogramas de TCC_Artigo/fluxos,
+% sem os nomes de métodos e de arquivos. Cada faixa é uma etapa, lida da esquerda para a direita,
+% com até seis passos numa grade de 2,44 cm; a cor de cada passo é a de quem o executa.
+\newcommand{\fcol}[1]{(#1-1)*2.44+2.97}  % centro da coluna 1 a 6
+\newcommand{\fletra}{\fontsize{6.5}{7.5}\selectfont}
+\tikzset{
+  fpasso/.style={draw=cAnil, line width=0.6pt, rounded corners=2pt, fill=#1, align=center, text width=2cm,
+                 minimum height=1.05cm, inner xsep=2pt, inner ysep=2pt, font=\fletra,
+                 execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  fdecisao/.style={diamond, aspect=1.8, draw=cAnil, line width=0.6pt, fill=white, inner sep=0.5pt,
+                   align=center, font=\fletra},
+  fextremo/.style={rounded rectangle, draw=cAnil, line width=0.6pt, fill=cAnil, text=white, align=center,
+                   inner xsep=3pt, inner ysep=2.5pt, font=\fletra},
+  fdesvio/.style={draw=cAnil, line width=0.5pt, fill=white, rounded corners=2pt, align=center, inner sep=2pt,
+                  font=\fletra},
+  fnota/.style={draw=cCeu, line width=0.5pt, fill=white, rounded corners=2pt, align=center, inner sep=2.5pt,
+                font=\fletra, execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  fconector/.style={circle, draw=cAnil, line width=0.6pt, fill=white, text=cAnil, inner sep=0pt, minimum size=10pt,
+                    font=\fontsize{6.5}{7}\selectfont\bfseries},
+  fseta/.style={-{Stealth[length=3.5pt]}, line width=0.65pt, cAnil, rounded corners=2pt},
+  frotulo/.style={font=\fontsize{6}{7}\selectfont\itshape, inner sep=1pt, text=black},
+  fnumero/.style={rounded rectangle, fill=cAnil, text=white, font=\fontsize{6.5}{7}\selectfont\bfseries,
+                  inner xsep=2.5pt, inner ysep=1.5pt, minimum height=10pt, minimum width=10pt},
+}
+% \ffaixa{topo}{altura}{cor}{número}{título}{quem executa}; sem número, deixe o quarto argumento vazio
+\newcommand{\ffaixa}[6]{%
+  \begin{scope}[on background layer]
+    \begin{scope}
+      \clip[rounded corners=3pt] (0,#1) rectangle (16.4,#1-#2);
+      \fill[#3!22] (0,#1) rectangle (16.4,#1-#2);
+      \fill[#3] (0,#1) rectangle (1.75,#1-#2);
+    \end{scope}
+    \draw[cAnil, line width=0.6pt, rounded corners=3pt] (0,#1) rectangle (16.4,#1-#2);
+    \draw[cAnil, line width=0.6pt] (1.75,#1) -- (1.75,#1-#2);
+  \end{scope}
+  \node[align=center, text width=1.6cm, inner sep=0pt, font=\fontsize{6}{7}\selectfont] at (0.875,#1-0.5*#2)
+    {\if\relax\detokenize{#4}\relax\else\tikz\node[fnumero]{#4};\par\vspace{2pt}\fi
+     {\fontsize{7}{8}\selectfont\bfseries #5\par}\vspace{1.5pt}#6};}
+% \fp{nome}{coluna}{y}{cor}{título}{descrição}: um passo; \fd: uma decisão; \fe: início ou fim
+\newcommand{\fp}[6]{\node[fpasso=#4] (#1) at ({\fcol{#2}},#3) {{\fontsize{7}{8}\selectfont\bfseries #5\par}#6};}
+\newcommand{\fd}[4]{\node[fdecisao] (#1) at ({\fcol{#2}},#3) {#4};}
+\newcommand{\fe}[4]{\node[fextremo] (#1) at ({\fcol{#2}},#3) {#4};}
+% \flegenda{y}{cores}: as cores de quem executa e as formas, centralizadas abaixo das faixas
+\newcommand{\famostra}[1]{\tikz[baseline=-0.55ex]\draw[cAnil, line width=0.5pt, fill=#1, rounded corners=1pt] (0,-0.1) rectangle (0.34,0.1);\,}
+\newcommand{\flegenda}[2]{%
+  \node[anchor=north, inner sep=0pt, font=\fontsize{6.5}{8}\selectfont] at (8.2,#1) {#2\qquad
+    \tikz[baseline=-0.55ex]\node[rounded rectangle, fill=cAnil, minimum width=0.4cm, minimum height=0.2cm, inner sep=0pt] {};\,início ou fim\qquad
+    \tikz[baseline=-0.55ex]\node[diamond, aspect=1.6, draw=cAnil, line width=0.5pt, fill=white, minimum width=0.4cm, minimum height=0.25cm, inner sep=0pt] {};\,decisão\qquad
+    \tikz[baseline=-0.55ex]\node[fconector, minimum size=8pt, font=\fontsize{5.5}{6}\selectfont\bfseries] {A};\,continua no círculo com a mesma letra};}

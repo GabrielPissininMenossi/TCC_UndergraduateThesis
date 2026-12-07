@@ -1,0 +1,93 @@
+% Fluxo da análise de um projeto no sistema web, resumido do fluxograma de TCC_Artigo/fluxos.
+% O número de cada faixa é o da etapa na Figura do fluxo da abordagem.
+\begin{tikzpicture}
+% --------------------------------------------------------------------------- Projeto
+\def\t{0}
+\ffaixa{\t}{1.65}{cLavanda}{1}{Projeto}{tela web e Go}
+\fe{inicio}{1}{\t-0.95}{Início: link\\ou pasta}
+\fp{confere}{2}{\t-0.95}{cTela}{Confere o projeto}{link com https:// ou caminho sem “..”}
+\fp{cria}{3}{\t-0.95}{cLavanda}{Cria a análise}{grava no SQLite e responde na hora}
+\fd{link}{4}{\t-0.95}{É um\\link?}
+\fp{clona}{5}{\t-0.95}{cLavanda}{Faz o clone}{só o último \emph{commit}}
+\fp{pede}{6}{\t-0.95}{cLavanda}{Pede a análise}{ao Java, com a pasta do projeto}
+\draw[fseta] (inicio) -- (confere);
+\draw[fseta] (confere) -- (cria);
+\draw[fseta] (cria) -- (link);
+\draw[fseta] (link) -- node[frotulo, above] {sim} (clona);
+\draw[fseta] (clona) -- (pede);
+\draw[fseta] (link.north) -- node[frotulo, right] {não} ++(0,0.2) -| (pede.north);
+
+% ------------------------------------------------------------ Análise, grafo e regras
+\def\t{-1.95}
+\ffaixa{\t}{1.45}{cCiano}{2--4}{Análise, grafo e regras}{Java e Neo4j}
+\fp{codigo}{1}{\t-0.725}{cCiano}{Lê o código}{JavaParser e Symbol Solver montam a AST}
+\fp{grafo}{2}{\t-0.725}{cCiano}{Monta o grafo}{no Neo4j, em lotes de 2.000 operações}
+\fp{regras}{3}{\t-0.725}{cCiano}{Aplica as regras}{29 consultas Cypher de MVC e Singleton}
+\fp{mede}{4}{\t-0.725}{cCiano}{Mede e exporta}{métricas de cada pacote e o grafo; limpa o Neo4j}
+\fp{espera}{5}{\t-0.725}{cLavanda}{Espera o Java}{a tela mostra a etapa em andamento}
+\fp{pedeprevisao}{6}{\t-0.725}{cLavanda}{Pede a previsão}{ao Python, com o grafo exportado}
+\draw[fseta] (pede.south) -- (pede.south |- 0,-1.8) -| (codigo.north);
+\draw[fseta] (codigo) -- (grafo);
+\draw[fseta] (grafo) -- (regras);
+\draw[fseta] (regras) -- (mede);
+\draw[fseta] (mede) -- (espera);
+\draw[fseta] (espera) -- (pedeprevisao);
+
+% ----------------------------------------------------------------- Previsão do risco
+\def\t{-3.7}
+\ffaixa{\t}{2.0}{cLima}{5}{Previsão do risco}{Python}
+\fp{legrafo}{1}{\t-0.85}{cLima}{Lê o grafo}{nós, arestas e métricas por pacote}
+\fd{corpus}{2}{\t-0.85}{É do\\corpus?}
+\fp{carrega}{3}{\t-0.85}{cLima}{Carrega o modelo}{o que está em uso: pesos e limiar}
+\fp{medidas}{4}{\t-0.85}{cLima}{Mede os pacotes}{as 11 medidas da Tabela~\ref{tab:medidas}}
+\fp{probabilidade}{5}{\t-0.85}{cLima}{Calcula o risco}{probabilidade de cada pacote; limiar de 0,356}
+\fp{explica}{6}{\t-0.85}{cLima}{Explica o risco}{as medidas que mais pesaram e as violações}
+\node[fextremo, anchor=east] (recusa) at ({\fcol{2}-0.25},\t-1.72) {Fim: projeto recusado};
+\draw[fseta] (pedeprevisao.south) -- (pedeprevisao.south |- 0,-3.55) -| (legrafo.north);
+\draw[fseta] (legrafo) -- (corpus);
+\draw[fseta] (corpus) -- node[frotulo, above] {não} (carrega);
+\draw[fseta] (corpus.south) -- node[frotulo, right, pos=0.4] {sim} (corpus.south |- recusa.east) -- (recusa.east);
+\draw[fseta] (carrega) -- (medidas);
+\draw[fseta] (medidas) -- (probabilidade);
+\draw[fseta] (probabilidade) -- (explica);
+
+% ------------------------------------------------------------------------ Otimização
+\def\t{-6.0}
+\ffaixa{\t}{2.0}{cLima}{6}{Otimização}{Python, NSGA-II}
+\fp{objetivos}{1}{\t-0.85}{cLima}{Avalia os pacotes}{benefício e esforço de cada um}
+\fd{candidatos}{2}{\t-0.85}{Há\\candidatos?}
+\fp{populacao}{3}{\t-0.85}{cLima}{Cria a população}{50 a 200 planos, conforme os candidatos}
+\fp{ordena}{4}{\t-0.85}{cLima}{Ordena os planos}{frentes de Pareto e distância de multidão}
+\fp{filhos}{5}{\t-0.85}{cLima}{Gera os filhos}{torneio, cruzamento 0,9, mutação 1/\textit{n} e elitismo}
+\fp{escolhe}{6}{\t-0.85}{cLima}{Escolhe os planos}{o do joelho e o melhor com até 20\% de esforço}
+\node[fconector] (a1) at ({\fcol{2}},\t-1.74) {A};
+\draw[fseta] (explica.south) -- (explica.south |- 0,-5.85) -| (objetivos.north);
+\draw[fseta] (objetivos) -- (candidatos);
+\draw[fseta] (candidatos) -- node[frotulo, above] {sim} (populacao);
+\draw[fseta] (candidatos) -- node[frotulo, right] {não} (a1);
+\draw[fseta] (populacao) -- (ordena);
+\draw[fseta] (ordena) -- (filhos);
+\draw[fseta] (filhos) -- node[frotulo, above, pos=0.5] {} (escolhe);
+\draw[fseta] (filhos.south) -- ++(0,-0.2) -| node[frotulo, pos=0.25, below] {a cada geração, de 50 a 300} (ordena.south);
+
+% ---------------------------------------------------------------------- Recomendação
+\def\t{-8.3}
+\ffaixa{\t}{2.0}{cLavanda}{7}{Recomendação}{Go e tela web}
+\fp{confereplano}{1}{\t-0.85}{cLima}{Ordena e confere}{ranking e, até 16 candidatos, a frente exata}
+\fp{junta}{2}{\t-0.85}{cLavanda}{Junta o resultado}{previsão, planos e ranking}
+\fp{guarda}{3}{\t-0.85}{cLavanda}{Guarda e avisa}{no banco, em arquivo e na tela}
+\fp{plano}{4}{\t-0.85}{cTela}{Mostra o plano}{pacotes, esforço × benefício e ranking}
+\fp{pacotes}{5}{\t-0.85}{cTela}{Mostra os pacotes}{risco, motivo, violações e arquivos}
+\fe{fim}{6}{\t-0.85}{Fim: o que\\refatorar e por quê}
+\node[fconector] (a2) at ({\fcol{2}},\t-1.74) {A};
+\node[frotulo, anchor=west] at (a2.east) {nada a refatorar};
+\draw[fseta] (escolhe.south) -- (escolhe.south |- 0,-8.15) -| (confereplano.north);
+\draw[fseta] (confereplano) -- (junta);
+\draw[fseta] (junta) -- (guarda);
+\draw[fseta] (guarda) -- (plano);
+\draw[fseta] (plano) -- (pacotes);
+\draw[fseta] (pacotes) -- (fim);
+\draw[fseta] (a2) -- (junta);
+
+\flegenda{-10.42}{\famostra{cTela}tela web\quad\famostra{cLavanda}Go\quad\famostra{cCiano}Java e Neo4j\quad\famostra{cLima}Python}
+\end{tikzpicture}

@@ -1,136 +1,132 @@
-% Options for packages loaded elsewhere
-\PassOptionsToPackage{unicode}{hyperref}
-\PassOptionsToPackage{hyphens}{url}
-%
-\documentclass[
-  a4paper,
-]{article}
-\usepackage{amsmath,amssymb}
-\usepackage{iftex}
-\ifPDFTeX
-  \usepackage[T1]{fontenc}
-  \usepackage[utf8]{inputenc}
-  \usepackage{textcomp} % provide euro and other symbols
-\else % if luatex or xetex
-  \usepackage{unicode-math} % this also loads fontspec
-  \defaultfontfeatures{Scale=MatchLowercase}
-  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
-\fi
-\usepackage{lmodern}
-\ifPDFTeX\else
-  % xetex/luatex font selection
-\fi
-% Use upquote if available, for straight quotes in verbatim environments
-\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
-\IfFileExists{microtype.sty}{% use microtype if available
-  \usepackage[]{microtype}
-  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
-}{}
-\makeatletter
-\@ifundefined{KOMAClassName}{% if non-KOMA class
-  \IfFileExists{parskip.sty}{%
-    \usepackage{parskip}
-  }{% else
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
-}{% if KOMA class
-  \KOMAoptions{parskip=half}}
-\makeatother
-\usepackage[table]{xcolor} % table: listras nas linhas da Tabela 2
-\usepackage{graphicx}
-% Figuras em LaTeX nativo (TikZ e pgfplots); os arquivos ficam em figures/*.tex
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc,fit}
-\usepackage{pgfplots}
-\pgfplotsset{compat=1.18, every axis/.append style={font=\footnotesize}}
-\pgfkeys{/pgf/number format/.cd, use comma, 1000 sep={.}}
-% Paleta das figuras
-\definecolor{cLima}{HTML}{D4FC83}
-\definecolor{cCiano}{HTML}{83EAE7}
-\definecolor{cCeu}{HTML}{38BAFF}
-\definecolor{cAnil}{HTML}{395CFF}
-\definecolor{cLavanda}{HTML}{C5C8FF}
-\tikzset{
-  etapa/.style={draw=cAnil, line width=0.8pt, rounded corners=3pt, fill=#1, text width=1.9cm,
-                minimum height=1.75cm, align=center, inner sep=3pt, font=\scriptsize,
-                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  numero/.style={circle, fill=cAnil, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=11pt},
-  seta/.style={-{Stealth[length=5pt]}, line width=0.9pt, cAnil},
-  conexao/.style={densely dashed, line width=0.7pt, cCeu, {Circle[length=3pt]}-{Circle[length=3pt]}},
-  orquestrador/.style={draw=cAnil, line width=0.8pt, rounded corners=3pt, fill=cLavanda, inner sep=0pt,
-                       font=\scriptsize, align=center},
-}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{longtable,booktabs,array}
-\usepackage{calc} % for calculating minipage widths
-\usepackage{needspace} % mantém o título da tabela junto da tabela
-% Correct order of tables after \paragraph or \subparagraph
-\usepackage{etoolbox}
-\makeatletter
-\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
-\makeatother
-% Allow footnotes in longtable head/foot
-\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
-\makesavenoteenv{longtable}
-\ifLuaTeX
-  \usepackage{luacolor}
-  \usepackage[soul]{lua-ul}
-\else
-  \usepackage{soul}
-\fi
-\setlength{\emergencystretch}{3em} % prevent overfull lines
-\providecommand{\tightlist}{%
-  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
-\setcounter{secnumdepth}{3}
-\ifLuaTeX
-\usepackage[bidi=basic]{babel}
-\else
-\usepackage[bidi=default]{babel}
-\fi
-\babelprovide[main,import]{brazilian}
-% get rid of language-specific shorthands (see #6817):
-\let\LanguageShortHands\languageshorthands
-\def\languageshorthands#1{}
-\ifLuaTeX
-  \usepackage{selnolig}  % disable illegal ligatures
-\fi
-\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
-\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
-\urlstyle{same}
-\hypersetup{
-  pdflang={pt-BR},
-  hidelinks,
-  pdfcreator={LaTeX via pandoc}}
+% Artigo no formato da revista Colloquium Exactarum (Unoeste), conforme o modelo TemplateCE.
+% Compilar com LuaLaTeX:  latexmk -lualatex -outdir=build main.tex
+% O Word e o ODT da submissão saem deste arquivo:  python3 ../../analises/08_colloquium.py
+\documentclass[12pt,a4paper]{article}
 
-\renewcommand{\hl}[1]{\textcolor{red}{#1}}
-\title{Aplicação de Inteligência Artificial (\emph{Machine Learning} e Algoritmos Genéticos) para Recomendações de Manutenção em Sistemas com Arquitetura MVC em Java Spring}
-\author{%
-  Gabriel Pissinin Menossi\thanks{Autor. Currículo Lattes: \url{http://lattes.cnpq.br/9011067942654028}}\\[2pt]
-  {\normalsize Orientadores: Francisco Virginio Maracci\thanks{Orientador. Currículo Lattes: \url{http://lattes.cnpq.br/2325416771118545}}
-  \ e Mário Augusto Pazoti\thanks{Orientador. Currículo Lattes: \url{http://lattes.cnpq.br/3530094254908684}}}\\[8pt]
-  {\normalsize Unoeste -- Universidade do Oeste Paulista}\\
-  {\normalsize FIPP -- Faculdade de Informática de Presidente Prudente}\\
-  {\normalsize DOI: ainda não possui}}
-\date{}
+% A revista exige a submissão sem os nomes dos autores (avaliação às cegas).
+% Na versão final, troque para \identificadotrue.
+\newif\ifidentificado
+\identificadofalse
+
+\usepackage[brazilian]{babel}
+\usepackage{amsmath}
+\input{figures/estilo.tex}
+
+% Página do modelo: A4, margens de 2 cm e sem número de página
+\usepackage[a4paper, margin=2cm]{geometry}
+\pagestyle{empty}
+
+% Corpo: 12 pt com espaço de 1,5 linha (20,7 pt, como no Word), recuo de 1,25 cm e nenhum
+% espaço entre os parágrafos
+\makeatletter
+\renewcommand\normalsize{%
+  \@setfontsize\normalsize{12}{20.7}%
+  \abovedisplayskip 10\p@ \@plus3\p@ \@minus5\p@
+  \abovedisplayshortskip \z@ \@plus3\p@
+  \belowdisplayshortskip 6\p@ \@plus3\p@ \@minus3\p@
+  \belowdisplayskip \abovedisplayskip
+  \let\@listi\@listI}
+\makeatother
+\normalsize
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\usepackage{indentfirst}
+\setlength{\emergencystretch}{3em}
+
+% Letras de espaço simples do modelo (no Word, a linha tem 1,15 vez o tamanho da letra)
+\newcommand{\letraonze}{\fontsize{11}{12.65}\selectfont}
+\newcommand{\letradez}{\fontsize{10}{11.5}\selectfont}
+\newcommand{\linhaembranco}{\par\vspace{13.8pt}}
+\definecolor{azulCE}{RGB}{0,32,96}  % azul dos títulos do modelo
+
+% Seções numeradas, em caixa alta, negrito e azul, com duas linhas vazias antes e uma depois
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\fontsize{12}{13.8}\selectfont\bfseries\color{azulCE}}{\thesection.}{0.3em}{}
+\titlespacing*{\section}{0pt}{27.6pt}{13.8pt}
+
+% Legenda acima da figura ou da tabela, em 11 pt, com "Figura 1." em negrito; a fonte vem abaixo, em 10 pt
+\usepackage{caption}
+\DeclareCaptionFont{onze}{\letraonze}
+\captionsetup{font=onze, labelfont=bf, labelsep=period, justification=centering, position=top, skip=4pt}
+\newcommand{\fonte}[1]{\par\vspace{3pt}{\raggedright\letradez Fonte: #1\par}}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 4pt minus 4pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+% Figuras centralizadas, com borda preta de 0,25 pt; os gráficos vão em tons de cinza
+\newcommand{\moldura}[1]{{\setlength{\fboxrule}{0.25pt}\setlength{\fboxsep}{4pt}\fbox{#1}}}
+\newcommand{\esquema}[1]{\moldura{\input{figures/#1.tex}}}
+\newcommand{\grafico}[1]{\moldura{\paletacinza\setlength{\linewidth}{\largurautil}\input{figures/#1.tex}}}
+
+% Tabelas do modelo: 11 pt, linhas entre todas as células e sem as bordas laterais
+\usepackage{array,longtable}
+\setlength{\arrayrulewidth}{0.5pt}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\cab}[1]{\centering\arraybackslash\textbf{#1}}
+
+% Primeira página: recuo de 3 cm à esquerda, como no modelo
+\newenvironment{primeirapagina}{\par\setlength{\leftskip}{3cm}\setlength{\parindent}{0pt}}{\par}
+
+% Referências: 11 pt, espaço simples, alinhadas à esquerda e separadas por uma linha vazia
+\newenvironment{referencias}{\par\letraonze\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{12.65pt}}{\par}
+
+\usepackage[hidelinks, pdflang={pt-BR}]{hyperref}
+\urlstyle{same}
+
+% Cabeçalho da primeira página, igual ao do modelo: logotipos, endereço da revista e faixa verde
+\newcommand{\cabecalhocolloquium}{%
+  \begin{tikzpicture}[remember picture, overlay, every node/.style={inner sep=0pt, outer sep=0pt}]
+    \coordinate (P) at (current page.north west);
+    \node[anchor=north west] at ($(P)+(1.97cm,-1.105cm)$)
+      {\includegraphics[width=1.445cm, height=1.677cm]{figures/colloquium/logo_unoeste.png}};
+    \node[anchor=north west] at ($(P)+(11.306cm,-1.393cm)$)
+      {\includegraphics[width=8.267cm, height=1.187cm]{figures/colloquium/logo_colloquium.png}};
+    \node[anchor=north west] at ($(P)+(1.855cm,-2.862cm)$)
+      {\includegraphics[width=17.9cm, height=0.8625cm]{figures/colloquium/faixa_verde.png}};
+    \node[anchor=north west, align=left, font=\sffamily\fontsize{10}{12.2}\selectfont] at ($(P)+(3.5cm,-1.45cm)$)
+      {\textcolor{blue}{\underline{http://journal.unoeste.br/index.php/ce/index}}\\DOI: 10.5747/xxxxxxxxxxxxx\\ISSN on-line 2178-8332};
+    \node[anchor=north east, text=white, font=\sffamily\bfseries\fontsize{10}{12.2}\selectfont] at ($(P)+(19cm,-3.23cm)$)
+      {Submetido: xxxxxxxx\quad Revisado: xxxxxxx\quad Aceito: xxxxxxxx};
+  \end{tikzpicture}}
 
 \begin{document}
-\maketitle
+\cabecalhocolloquium
+\vspace*{2.3cm}
+\begin{primeirapagina}
+{\fontsize{14}{16.1}\selectfont\bfseries\color{azulCE}\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=9999\emergencystretch=6em
+APLICAÇÃO DE INTELIGÊNCIA ARTIFICIAL (\emph{MACHINE LEARNING} E ALGORITMOS GENÉTICOS) PARA RECOMENDAÇÕES DE MANUTENÇÃO EM SISTEMAS COM ARQUITETURA MVC EM JAVA SPRING\par}
+\linhaembranco
+{\fontsize{12}{13.8}\selectfont\bfseries\itshape\color{azulCE}\hyphenpenalty=10000\exhyphenpenalty=10000\tolerance=9999\emergencystretch=6em
+Application of artificial intelligence (machine learning and genetic algorithms) for maintenance recommendations in Java Spring systems with MVC architecture\par}
+\linhaembranco
+\ifidentificado
+{\fontsize{12}{13.8}\selectfont\bfseries
+Gabriel Pissinin Menossi\textsuperscript{1}; Francisco Virginio Maracci\textsuperscript{1}; Mário Augusto Pazoti\textsuperscript{1}\par}
+\linhaembranco
+{\fontsize{11}{12.65}\selectfont\bfseries\textsuperscript{1}Universidade do Oeste Paulista -- Unoeste\par}
+{\letradez\bfseries Faculdade de Informática de Presidente Prudente -- FIPP\par}
+\linhaembranco
+\fi
+{\letraonze
+\textbf{\textcolor{azulCE}{RESUMO --}} Sistemas de software acumulam erosão arquitetural, e decidir por onde corrigi-la costuma depender de inspeção manual e lenta. Este trabalho propõe e avalia uma abordagem automatizada que, a partir do código-fonte de sistemas Java Spring, detecta violações arquiteturais, estima o risco de cada pacote e recomenda quais refatorar, equilibrando benefício e esforço. Os sistemas são convertidos em árvores sintáticas com JavaParser e em grafos semânticos no Neo4j, nos quais 29 regras em Cypher detectam violações dos padrões MVC e Singleton e outras consultas medem o acoplamento por pacote. Um modelo de regressão logística estima a probabilidade de alto risco, e o NSGA-II busca planos de refatoração que minimizem o problema arquitetural e o esforço. A avaliação usou 978 projetos de código aberto do GitHub, com 65.139 pacotes e 120.951 violações. Os 20\% de pacotes mais graves concentraram, na mediana, 91,7\% da severidade, acima dos 76,4\% esperados se as violações fossem distribuídas ao acaso, proporcionalmente ao tamanho dos pacotes (teste de Wilcoxon, $p < 10^{-80}$). O modelo atingiu PR-AUC de 98,1\%, mas, para localizar violações, equivaleu a ordenar os pacotes por tamanho. Quando a frente de Pareto exata pôde ser enumerada, o NSGA-II alcançou 99,9\% do seu hipervolume.\par
+\vspace{12.65pt}
+\textbf{\textcolor{azulCE}{Palavras-chave}:} Search-Based Software Engineering; Cypher; NSGA-II; Arquitetura; Princípio de Pareto; Grafos Semânticos.\par
+\vspace{25.3pt}
+\textbf{\textcolor{azulCE}{ABSTRACT --}} Software systems accumulate architectural erosion, and deciding where to fix it usually depends on slow manual inspection. This work proposes and evaluates an automated approach that, from the source code of Java Spring systems, detects architectural violations, estimates the risk of each package and recommends which packages to refactor, balancing benefit and effort. The systems are converted into syntax trees with JavaParser and into semantic graphs in Neo4j, where 29 Cypher rules detect violations of the MVC and Singleton patterns and other queries measure coupling per package. A logistic regression model estimates the probability of high risk, and NSGA-II searches for refactoring plans that minimize both the architectural problem and the effort. The evaluation used 978 open-source projects from GitHub, with 65,139 packages and 120,951 violations. The 20\% most severe packages concentrated, at the median, 91.7\% of the severity, above the 76.4\% expected if violations were distributed at random in proportion to package size (Wilcoxon test, $p < 10^{-80}$). The model reached a PR-AUC of 98.1\%, but, for locating violations, it was equivalent to ranking packages by size. When the exact Pareto front could be enumerated, NSGA-II reached 99.9\% of its hypervolume.\par
+\vspace{12.65pt}
+\textbf{\textit{\textcolor{azulCE}{Keywords}}:} Search-based software engineering; Cypher; NSGA-II; Architecture; Pareto principle; Semantic graphs.\par}
+\end{primeirapagina}
+\clearpage
 
-\hypertarget{resumo}{%
-\section{Resumo}\label{resumo}}
+\section{INTRODUÇÃO}\label{sec:introducao}
 
-Sistemas de software acumulam erosão arquitetural ao longo do tempo, e decidir por onde corrigi-la costuma depender de inspeção manual e lenta. Este trabalho propõe e avalia uma abordagem automatizada que, a partir do código-fonte de sistemas Java Spring, detecta violações arquiteturais, estima o risco de cada pacote e recomenda quais refatorar, equilibrando benefício e esforço. Sistemas são convertidos em árvores sintáticas com JavaParser e subsequentemente em grafos semânticos no Neo4j, dos quais consultas Cypher detectam violações do padrão MVC (18 regras), Singleton (11 regras) e métricas de acoplamento por pacote. Um índice de risco normalizado rotula os pacotes, um modelo de regressão logística estima a probabilidade de alto risco e o algoritmo NSGA-II busca planos de refatoração, que minimizem o problema arquitetural e o esforço medido em linhas de código. A avaliação usou 978 projetos de código aberto do GitHub, com 65.139 pacotes e 120.951 violações. Os 20\% de pacotes mais graves concentraram, na mediana, 91,7\% da severidade das violações, acima dos 76,4\% esperados se as violações fossem distribuídas ao acaso, proporcionalmente ao tamanho dos pacotes (teste de Wilcoxon, $p < 10^{-80}$). O modelo de regressão logística atingiu PR-AUC de 98,1\% e recall de 97,6\% em 147 projetos de teste, mas a análise mostrou que esse desempenho reflete a reconstrução do índice estrutural, onde os resultados mostraram que para localizar violações, o risco previsto foi equivalente a ordenar os pacotes por tamanho (58,2\% da severidade dos 20\% iniciais, igual à ordenação por tamanho). Nos projetos em que a frente de Pareto exata pôde ser enumerada, o NSGA-II alcançou 99,9\% do seu hipervolume. A contribuição do projeto é um pipeline reprodutível, evidência em larga escala da concentração de violações arquiteturais e uma análise crítica das métricas de classificação quanto à utilidade de um modelo de risco.
+Sistemas computacionais precisam evoluir continuamente para acompanhar as demandas do mercado, e essa evolução tem custo elevado (CROTTY E HORROCKS, 2017; DUVVUR, 2023). Sistemas legados continuam sustentando operações críticas em empresas e governos (IRANI \emph{et al.}, 2023), e a modernização tardia ou mal planejada desperdiça recursos (VENÂNCIO \emph{et al.}, 2023). Parte importante desse custo vem da erosão arquitetural: o afastamento gradual entre a arquitetura pretendida e a implementada, que torna cada nova mudança mais difícil (DE SILVA E BALASUBRAMANIAM, 2012; PERRY E WOLF, 1992).
 
-\textbf{Palavras-chave:} Search-Based Software Engineering; Cypher; NSGA-II; Arquitetura; Princípio de Pareto; Grafos Semânticos.
+A erosão se manifesta de duas formas complementares. A primeira são as violações de regras de projeto, como uma camada de apresentação que acessa diretamente a persistência. A segunda são sintomas estruturais, como acoplamento excessivo e dependências cíclicas entre módulos (LI \emph{et al.}, 2022). Ambos estão associados a mais defeitos e a maior custo de manutenção (BASILI, BRIAND E MELO, 1996; OYETOYAN, CRUZES E CONRADI, 2013; ZIMMERMANN E NAGAPPAN, 2008). Detectá-los manualmente em sistemas grandes é inviável, e trabalhos recentes buscam automatizar tanto a verificação da erosão (HU, 2023) quanto a recomendação de refatorações (LIU \emph{et al.}, 2024). Grafos semânticos de código são uma representação adequada para isso, porque tornam as dependências navegáveis e consultáveis (BOROWSKI, BALIŚ E ORZECHOWSKI, 2024).
 
-\hypertarget{introduuxe7uxe3o}{%
-\section{Introdução}\label{introduuxe7uxe3o}}
-
-Sistemas computacionais precisam evoluir continuamente para acompanhar as demandas do mercado, e essa evolução tem custo elevado (Duvvur, 2023; Crotty \& Horrocks, 2017). Sistemas legados continuam sustentando operações críticas em empresas e governos (Irani et al., 2023), e a modernização tardia ou mal planejada desperdiça recursos (Venâncio et al., 2022). Parte importante desse custo vem da erosão arquitetural: o afastamento gradual entre a arquitetura pretendida e a implementada, que torna cada nova mudança mais difícil (Perry \& Wolf, 1992; de Silva \& Balasubramaniam, 2012).
-
-A erosão se manifesta de duas formas complementares. A primeira são as violações de regras de projeto, como uma camada de apresentação que acessa diretamente a persistência. A segunda são sintomas estruturais, como acoplamento excessivo e dependências cíclicas entre módulos (Li et al., 2022). Ambos estão associados a mais defeitos e a maior custo de manutenção (Basili et al., 1996; Zimmermann \& Nagappan, 2008; Oyetoyan et al., 2013). Detectá-los manualmente em sistemas grandes é inviável, e trabalhos recentes buscam automatizar tanto a verificação da erosão (Hu, 2023) quanto a recomendação de refatorações (Liu et al., 2024). Grafos semânticos de código são uma representação adequada para isso, porque tornam as dependências navegáveis e consultáveis (Borowski et al., 2024).
-
-Detectar não basta: com recursos limitados, é preciso decidir por onde começar. Essa decisão envolve objetivos em conflito, como corrigir o máximo de problemas tocando o mínimo de código, e um número de alternativas que cresce exponencialmente com o número de módulos. A engenharia de software baseada em busca (SBSE) trata problemas desse tipo como otimização (Harman \& Jones, 2001; Harman, 2007), e o NSGA-II (Deb et al., 2002) é o algoritmo multiobjetivo mais usado na área (Rosa et al., 2022). Ele já foi aplicado, por exemplo, ao projeto de arquiteturas de linha de produto (Colanzi \& Vergilio, 2016; Wolschick et al., 2024) e à definição da ordem de testes de integração na presença de ciclos de dependência (Assunção et al., 2013). Uma premissa frequente nessas decisões é o princípio de Pareto: poucos módulos concentrariam a maior parte dos problemas, como já observado para defeitos de software (Fenton \& Ohlsson, 2000; Boehm \& Basili, 2001; Ostrand et al., 2005).
+Detectar não basta: com recursos limitados, é preciso decidir por onde começar. Essa decisão envolve objetivos em conflito, como corrigir o máximo de problemas tocando o mínimo de código, e um número de alternativas que cresce exponencialmente com o número de módulos. A engenharia de software baseada em busca (SBSE) trata problemas desse tipo como otimização (HARMAN, 2007; HARMAN E JONES, 2001), e o NSGA-II (DEB \emph{et al.}, 2002) é o algoritmo multiobjetivo mais usado na área (ROSA \emph{et al.}, 2022). Ele já foi aplicado, por exemplo, ao projeto de arquiteturas de linha de produto (COLANZI E VERGILIO, 2016; WOLSCHICK \emph{et al.}, 2024) e à definição da ordem de testes de integração na presença de ciclos de dependência (ASSUNÇÃO \emph{et al.}, 2013). Uma premissa frequente nessas decisões é o princípio de Pareto: poucos módulos concentrariam a maior parte dos problemas, como já observado para defeitos de software (BOEHM E BASILI, 2001; FENTON E OHLSSON, 2000; OSTRAND, WEYUKER E BELL, 2005).
 
 Há, porém, uma lacuna: poucos trabalhos combinam a detecção de regras arquiteturais específicas de um framework (como Java Spring) em larga escala, com a priorização multiobjetivo de quais módulos refatorar, e verificam empiricamente se as violações arquiteturais de fato se concentram em poucos módulos. Também é comum avaliar modelos de risco apenas por acurácia contra rótulos derivados das próprias métricas de entrada, o que pode superestimar sua utilidade.
 
@@ -138,49 +134,46 @@ Diante dessa lacuna, o objetivo deste trabalho é desenvolver e avaliar uma abor
 
 Assim, as contribuições deste trabalho são: (i) um pipeline aberto e reprodutível, do código-fonte à recomendação; (ii) evidência, em 978 projetos, de que as violações se concentram em poucos pacotes além do esperado pelo tamanho; (iii) uma formulação custo × benefício do NSGA-II verificada contra a frente de Pareto exata; e (iv) uma análise crítica que mostra quando a acurácia de um modelo de risco não corresponde à sua capacidade de localizar violações.
 
-\hypertarget{material-e-muxe9todos}{%
-\section{Material e métodos}\label{material-e-muxe9todos}}
+\section{MATERIAL E MÉTODOS}\label{sec:metodos}
 
 O trabalho foi conduzido em seis etapas, da coleta dos repositórios ao treinamento do modelo de risco, resumidas na Figura~\ref{fig:fluxo-trabalho} e detalhadas a seguir.
 
 \begin{figure}[htbp]
 \centering
-\input{figures/fig_fluxo_trabalho.tex}
 \caption{Fluxo do trabalho, da coleta dos repositórios ao treinamento do modelo de risco. As cores indicam a tecnologia de cada etapa, e a barra inferior representa o sistema web em Go, que orquestra todas elas, exceto a busca no GitHub.}
 \label{fig:fluxo-trabalho}
+\esquema{fig_fluxo_trabalho}
+\fonte{elaborado pelos autores.}
 \end{figure}
 
-A primeira etapa foi a coleta do corpus. Os projetos foram buscados pela API REST de busca do GitHub com os critérios: linguagem Java, ao menos 20 estrelas, tamanho mínimo de 500 KB e último \emph{push} nos 24 meses anteriores à coleta, para privilegiar projetos com manutenção ativa. Dos 1.483 candidatos encontrados, 984 foram confirmados como Spring pela presença do framework nos arquivos de build (Maven ou Gradle). Os repositórios foram clonados com profundidade 1 e analisados um a um; 979 geraram grafo e 978 tiveram métricas por pacote. A Tabela 1 resume o corpus e sua divisão entre treino, validação e teste, descrita adiante.
+A primeira etapa foi a coleta do corpus. Os projetos foram buscados pela API REST de busca do GitHub com os critérios: linguagem Java, ao menos 20 estrelas, tamanho mínimo de 500 KB e último \emph{push} nos 24 meses anteriores à coleta, para privilegiar projetos com manutenção ativa. Dos 1.483 candidatos encontrados, 984 foram confirmados como Spring pela presença do framework nos arquivos de build (Maven ou Gradle). Os repositórios foram clonados com profundidade 1 e analisados um a um; 979 geraram grafo e 978 tiveram métricas por pacote. A Figura~\ref{fig:fluxo-mineracao} detalha essa coleta, da busca à clonagem. A Tabela~\ref{tab:corpus} resume o corpus e sua divisão entre treino, validação e teste, descrita adiante.
 
-\needspace{6\baselineskip}
-\textbf{Tabela 1.} Corpus e divisão entre treino, validação e teste.
+\begin{figure}[htbp]
+\centering
+\caption{Fluxo da mineração dos repositórios do GitHub, executada por dois scripts em Python: o primeiro busca os repositórios e confirma o Spring, e o segundo os clona.}
+\label{fig:fluxo-mineracao}
+\esquema{fig_fluxo_mineracao}
+\fonte{elaborado pelos autores.}
+\end{figure}
 
-\begin{center}
-\begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.3293}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1585}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1951}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1463}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1463}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Medida}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Treino}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Validação}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Teste}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Total}
-\end{minipage} \\
-\midrule\noalign{}
+\begin{table}[htbp]
+\centering
+\caption{Corpus e divisão entre treino, validação e teste.}
+\label{tab:corpus}
+{\letraonze
+\begin{tabular}{L{5.1cm}|R{2.6cm}|R{2.6cm}|R{2.6cm}|R{2.6cm}}
+\hline
+\cab{Medida} & \cab{Treino} & \cab{Validação} & \cab{Teste} & \cab{Total} \\
+\hline
 Projetos & 685 & 146 & 147 & 978 \\
+\hline
 Pacotes & 47.654 & 9.112 & 8.373 & 65.139 \\
+\hline
 Pacotes de alto risco & 32,8\% & 33,5\% & 36,6\% & 33,4\% \\
-\bottomrule\noalign{}
-\end{tabular}
-\end{center}
+\hline
+\end{tabular}}
+\fonte{elaborado pelos autores.}
+\end{table}
 
 Em conjunto, o corpus soma 4,84 milhões de nós, 11,4 milhões de arestas e 12,9 milhões de linhas de código em métodos. A mediana é de 21 pacotes por projeto (máximo de 2.776); 31,3\% dos pacotes têm ao menos uma violação.
 
@@ -190,61 +183,88 @@ A AST, porém, descreve apenas a forma do código, e não o significado dos nome
 
 A partir das árvores resolvidas, constrói-se o grafo semântico do projeto. Seus nós representam projeto, pacote, arquivo, tipo (classe, interface ou enumeração), método, campo e construtor. Suas arestas representam contenção (um pacote contém arquivos e um arquivo contém tipos), declaração (um tipo declara métodos e campos), dependência entre tipos, chamada de método e uso de tipos como campo, parâmetro, retorno, instanciação, herança, implementação e exceção. O grafo é gravado no Neo4j em lotes de 2.000 operações, cada um enviado em uma única transação, o que reduz o número de idas ao banco de dados e limita a memória consumida por transação.
 
-Com o grafo construído, a etapa seguinte detecta as violações e calcula as métricas. Para as violações, são executadas 29 regras em Cypher (Tabela 2): 18 de Spring MVC e 11 do padrão Singleton. As regras de Spring MVC cobrem dependências indevidas entre camadas, uso de @Transactional, injeção de dependência, tratamento de exceções e Controllers com responsabilidades excessivas; três delas são heurísticas baseadas no nome dos métodos. Cada ocorrência gera um nó de violação ligado à classe responsável, com severidade HIGH, MEDIUM, LOW ou INFO. Nem toda ocorrência indica uma falha: as regras SG\_01, SG\_02, SG\_04 e SG\_05 têm severidade INFO, e SG\_08 e SG\_10 apenas indicam que a classe está protegida, o que corresponde a boas práticas.
+Com o grafo construído, a etapa seguinte detecta as violações e calcula as métricas. Para as violações, são executadas 29 regras em Cypher (Tabela~\ref{tab:regras}): 18 de Spring MVC e 11 do padrão Singleton. As regras de Spring MVC cobrem dependências indevidas entre camadas, uso de @Transactional, injeção de dependência, tratamento de exceções e Controllers com responsabilidades excessivas; três delas são heurísticas baseadas no nome dos métodos. Cada ocorrência gera um nó de violação ligado à classe responsável, com severidade HIGH, MEDIUM, LOW ou INFO. Nem toda ocorrência indica uma falha: as regras SG\_01, SG\_02, SG\_04 e SG\_05 têm severidade INFO, e SG\_08 e SG\_10 apenas indicam que a classe está protegida, o que corresponde a boas práticas.
 
-\needspace{6\baselineskip}
-\textbf{Tabela 2.} Consultas Cypher utilizadas no projeto. Nome geral, severidade, descrição detalhada e quantidade de ocorrência no corpus do projeto.
-
-{\footnotesize
-\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{1.15cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedleft\arraybackslash}p{1.25cm}@{}}
-\toprule\noalign{}
-\textbf{Regra} & \textbf{Nome} & \textbf{Sev.} & \textbf{O que identifica} & \textbf{Ocorr.} \\
-\midrule\noalign{}
+{\fontsize{9}{10.35}\selectfont
+\begin{longtable}{L{1.45cm}|L{3.35cm}|L{1.7cm}|L{7.6cm}|R{1.4cm}}
+\caption{Consultas Cypher utilizadas no projeto. Nome geral, severidade, descrição detalhada e quantidade de ocorrência no corpus do projeto.}\label{tab:regras}\\
+\hline
+\cab{Regra} & \cab{Nome} & \cab{Sev.} & \cab{O que identifica} & \cab{Ocorr.} \\
+\hline
 \endfirsthead
-\toprule\noalign{}
-\textbf{Regra} & \textbf{Nome} & \textbf{Sev.} & \textbf{O que identifica} & \textbf{Ocorr.} \\
-\midrule\noalign{}
+\hline
+\cab{Regra} & \cab{Nome} & \cab{Sev.} & \cab{O que identifica} & \cab{Ocorr.} \\
+\hline
 \endhead
-\bottomrule\noalign{}
-\multicolumn{5}{@{}p{\linewidth}@{}}{\scriptsize * Regras heurísticas, baseadas no nome dos métodos. A numeração não inclui MVC16 porque essa regra depende da modelagem dos parâmetros dos métodos, ainda não representada no grafo.}
+\multicolumn{5}{@{}p{\linewidth}@{}}{\letradez * Regras heurísticas, baseadas no nome dos métodos. A numeração não inclui MVC16 porque essa regra depende da modelagem dos parâmetros dos métodos, ainda não representada no grafo.}
 \endlastfoot
 MVC01 & Controller depende de Repository & HIGH & Controller que acessa diretamente um Repository, pulando a camada Service & 165 \\
-\rowcolor{cLavanda!35}MVC02 & Service depende de Controller & HIGH & Service que depende de um Controller (dependência invertida entre camadas) & 8 \\
+\hline
+MVC02 & Service depende de Controller & HIGH & Service que depende de um Controller (dependência invertida entre camadas) & 8 \\
+\hline
 MVC03 & Repository depende de Controller ou Service & HIGH & Repository que depende de uma camada superior & 21 \\
-\rowcolor{cLavanda!35}SG01 & Controller Singleton & MEDIUM & Controller implementado como Singleton manual (construtor privado, campo estático da própria classe e método \texttt{getInstance}), em vez de deixar o Spring gerenciar a instância & 0 \\
+\hline
+SG01 & Controller Singleton & MEDIUM & Controller implementado como Singleton manual (construtor privado, campo estático da própria classe e método \texttt{getInstance}), em vez de deixar o Spring gerenciar a instância & 0 \\
+\hline
 MVC04 & Controller sem rotas & LOW & Classe anotada como Controller sem nenhum método mapeado para requisições (@GetMapping, @PostMapping etc.) & 833 \\
-\rowcolor{cLavanda!35}MVC05 & Controller expõe entidade JPA & HIGH & Método de Controller que devolve diretamente uma entidade @Entity, em vez de um DTO & 450 \\
+\hline
+MVC05 & Controller expõe entidade JPA & HIGH & Método de Controller que devolve diretamente uma entidade @Entity, em vez de um DTO & 450 \\
+\hline
 MVC06 & Service trata HTTP & HIGH & Service que devolve ou recebe tipos da camada web (ResponseEntity, HttpServletRequest, HttpServletResponse, HttpSession) & 4.097 \\
-\rowcolor{cLavanda!35}MVC07 & Repository usa tipos da camada web & MEDIUM & Repository que depende de tipos HTTP ou de classes de pacotes de DTO & 76 \\
+\hline
+MVC07 & Repository usa tipos da camada web & MEDIUM & Repository que depende de tipos HTTP ou de classes de pacotes de DTO & 76 \\
+\hline
 MVC08 & Dependência invertida por chamada transitiva & HIGH & Repository ou Service que, por uma cadeia de até quatro chamadas, acaba invocando uma camada superior & 3 \\
-\rowcolor{cLavanda!35}MVC09 & Ciclo entre Services & MEDIUM & Dois Services que se chamam mutuamente & 11 \\
+\hline
+MVC09 & Ciclo entre Services & MEDIUM & Dois Services que se chamam mutuamente & 11 \\
+\hline
 MVC10 & Autoinvocação de método @Transactional & HIGH & Método que chama, na própria classe, outro método @Transactional; a transação não é aplicada porque a chamada não passa pelo proxy do Spring & 217 \\
-\rowcolor{cLavanda!35}MVC11 & @Transactional em método privado & HIGH & Método privado anotado com @Transactional, anotação que o Spring ignora nesse caso & 14 \\
+\hline
+MVC11 & @Transactional em método privado & HIGH & Método privado anotado com @Transactional, anotação que o Spring ignora nesse caso & 14 \\
+\hline
 MVC12* & Escrita sem @Transactional & MEDIUM & Método de Service com nome de escrita (save, update, delete, create, salvar, remover etc.) sem @Transactional & 10.615 \\
-\rowcolor{cLavanda!35}MVC13* & Leitura sem @Transactional & LOW & Método de Service com nome de leitura (find, get, list, buscar, listar etc.) sem @Transactional(readOnly = true) & 21.559 \\
+\hline
+MVC13* & Leitura sem @Transactional & LOW & Método de Service com nome de leitura (find, get, list, buscar, listar etc.) sem @Transactional(readOnly = true) & 21.559 \\
+\hline
 MVC14 & Injeção por campo & LOW & Campo injetado com @Autowired em vez de injeção pelo construtor & 53.187 \\
-\rowcolor{cLavanda!35}MVC15 & Tratamento genérico de exceções & MEDIUM & Método com @ExceptionHandler; aproximação, pois o tipo de exceção tratado não é verificado & 3.001 \\
+\hline
+MVC15 & Tratamento genérico de exceções & MEDIUM & Método com @ExceptionHandler; aproximação, pois o tipo de exceção tratado não é verificado & 3.001 \\
+\hline
 MVC17 & Controller com fan-out excessivo & MEDIUM & Método de Controller que chama mais de 15 métodos distintos, sinal de lógica de negócio no Controller & 999 \\
-\rowcolor{cLavanda!35}MVC18* & Repository com nome de regra de negócio & LOW & Método de Repository cujo nome sugere lógica de negócio (cálculo, validação, aprovação, desconto etc.) & 134 \\
+\hline
+MVC18* & Repository com nome de regra de negócio & LOW & Método de Repository cujo nome sugere lógica de negócio (cálculo, validação, aprovação, desconto etc.) & 134 \\
+\hline
 SG\_01 & Candidato a Singleton & INFO & Classe com construtor privado, campo estático do próprio tipo e método \texttt{getInstance} & 150 \\
-\rowcolor{cLavanda!35}SG\_02 & Singleton com inicialização antecipada & INFO & Classe com campo estático e final do próprio tipo, já instanciado na declaração & 2.095 \\
+\hline
+SG\_02 & Singleton com inicialização antecipada & INFO & Classe com campo estático e final do próprio tipo, já instanciado na declaração & 2.095 \\
+\hline
 SG\_03 & Singleton com getter sincronizado & MEDIUM & Método \texttt{getInstance} declarado \texttt{synchronized}, o que pode gerar gargalo de desempenho & 31 \\
-\rowcolor{cLavanda!35}SG\_04 & Singleton com double-checked locking & INFO & Campo \texttt{volatile} do próprio tipo e \texttt{getInstance} com verificação dupla e bloco \texttt{synchronized} & 8 \\
+\hline
+SG\_04 & Singleton com double-checked locking & INFO & Campo \texttt{volatile} do próprio tipo e \texttt{getInstance} com verificação dupla e bloco \texttt{synchronized} & 8 \\
+\hline
 SG\_05 & Singleton com Holder & INFO & Classe interna ``Holder'' que guarda a instância única da classe externa & 43 \\
-\rowcolor{cLavanda!35}SG\_06 & Singleton por enum & INFO & Todo tipo \texttt{enum} do projeto & 7.046 \\
+\hline
+SG\_06 & Singleton por enum & INFO & Todo tipo \texttt{enum} do projeto & 7.046 \\
+\hline
 SG\_07 & Singleton vulnerável à desserialização & HIGH & Classe serializável com construtor privado e sem \texttt{readResolve()}; a desserialização pode criar uma segunda instância & 210 \\
-\rowcolor{cLavanda!35}SG\_08 & Singleton protegido contra desserialização & LOW & Classe que implementa \texttt{readResolve()} & 56 \\
+\hline
+SG\_08 & Singleton protegido contra desserialização & LOW & Classe que implementa \texttt{readResolve()} & 56 \\
+\hline
 SG\_09 & Singleton vulnerável à clonagem & HIGH & Classe \texttt{Cloneable} com construtor privado cujo \texttt{clone()} não impede cópias & 13 \\
-\rowcolor{cLavanda!35}SG\_10 & Singleton protegido contra clonagem & LOW & Classe cujo \texttt{clone()} lança \texttt{CloneNotSupportedException} & 27 \\
+\hline
+SG\_10 & Singleton protegido contra clonagem & LOW & Classe cujo \texttt{clone()} lança \texttt{CloneNotSupportedException} & 27 \\
+\hline
 SG\_11 & Singleton sem proteção contra reflexão & MEDIUM & Classe com construtor privado que não verifica se já existe uma instância & 15.882 \\
-\midrule\noalign{}
+\hline
  & \textbf{Total} & & & \textbf{120.951} \\
-\end{longtable}
-}
+\hline
+\end{longtable}}
+\vspace{-\baselineskip}
+\fonte{elaborado pelos autores.}
 
 Cada regra recebe uma severidade conforme o impacto da ocorrência sobre o sistema. HIGH indica violações que quebram a separação entre camadas ou fazem o framework se comportar de forma diferente da esperada. MEDIUM indica problemas que degradam a manutenção ou o desempenho sem causar falha imediata. LOW indica desvios de boas práticas recomendadas pelo framework, como a injeção de dependência por campo. INFO apenas registra a presença de um padrão, sem apontar um problema. No índice de risco, essas severidades recebem os pesos 3, 2, 1 e 0,5, respectivamente. As regras foram escolhidas por três motivos: o padrão MVC estrutura praticamente todos os projetos Spring, nas camadas Controller, Service e Repository; o Singleton é um padrão de criação frequentemente implementado de forma manual, o que conflita com o Spring, que já gerencia seus componentes como instâncias únicas; e ambos podem ser verificados no grafo, a partir de anotações, dependências e chamadas entre classes, sem executar nem compilar o projeto.
 
-Além das violações, outras consultas em Cypher calculam, para cada pacote: o acoplamento aferente ($C_a$, ou fan-in, que são classes de outros pacotes que dependem dele); o acoplamento eferente ($C_e$, ou fan-out, é a soma das dependências de suas classes para classes de outros pacotes); as dependências cruzadas (número de pacotes distintos dos quais depende); as classes que participam de ciclos de dependência de até cinco classes; a instabilidade (Martin, 2003), dada por
+Além das violações, outras consultas em Cypher calculam, para cada pacote: o acoplamento aferente ($C_a$, ou fan-in, que são classes de outros pacotes que dependem dele); o acoplamento eferente ($C_e$, ou fan-out, é a soma das dependências de suas classes para classes de outros pacotes); as dependências cruzadas (número de pacotes distintos dos quais depende); as classes que participam de ciclos de dependência de até cinco classes; a instabilidade (MARTIN, 2003), dada por
 \begin{equation}
   I = \frac{C_e}{C_a + C_e};
   \label{eq:instabilidade}
@@ -272,39 +292,57 @@ O terceiro passo combina as medidas: o índice de risco é a média das cinco me
   r = 0{,}2\,\bigl[\,N(S) + N(V_{\mathrm{SG}}) + N(K) + N(D) + N(C_e)\,\bigr],
   \label{eq:risco}
 \end{equation}
-em que $S$ é a severidade ponderada (Equação~\ref{eq:severidade}), $V_{\mathrm{SG}}$ o número de violações das regras Singleton, $K$ o número de classes em ciclo, $D$ o número de dependências cruzadas e $C_e$ o fan-out do pacote. As duas primeiras parcelas medem os problemas apontados pelas regras; as violações de Singleton aparecem também isoladas por serem um dos dois padrões estudados. As três últimas medem o acoplamento, sinal clássico de erosão arquitetural (Martin, 2003). Os pesos iguais (0,2) evitam privilegiar uma parcela sem justificativa empírica e mantêm $r$ entre 0 e 1; a seção de resultados mostra que o rótulo é pouco sensível a essa escolha.
+em que $S$ é a severidade ponderada (Equação~\ref{eq:severidade}), $V_{\mathrm{SG}}$ o número de violações das regras Singleton, $K$ o número de classes em ciclo, $D$ o número de dependências cruzadas e $C_e$ o fan-out do pacote. As duas primeiras parcelas medem os problemas apontados pelas regras; as violações de Singleton aparecem também isoladas por serem um dos dois padrões estudados. As três últimas medem o acoplamento, sinal clássico de erosão arquitetural (MARTIN, 2003). Os pesos iguais (0,2) evitam privilegiar uma parcela sem justificativa empírica e mantêm $r$ entre 0 e 1; a seção de resultados mostra que o rótulo é pouco sensível a essa escolha.
 
 Por fim, os pacotes são divididos em terços pelo valor de $r$, e o terço superior ($r \geq 0{,}00462$) recebe o rótulo ALTO RISCO, usado como classe positiva no treino. O limiar é baixo porque a normalização usa o máximo do corpus, definido por poucos pacotes com valores extremos: o maior índice é 0,51, mas 99\% dos pacotes ficam abaixo de 0,05. Por isso, o que importa é a posição de cada pacote em relação aos demais, e não o valor absoluto de $r$.
 
-Com o rótulo definido, o modelo de risco foi construído com regressão logística, técnica que combina as medidas de entrada em uma soma ponderada e a transforma em uma probabilidade entre 0 e 1, neste caso a probabilidade de o pacote ser de alto risco. As entradas são 11 medidas estruturais (Tabela 3): fan-in, fan-out, classes em ciclo, dependências cruzadas e sete medidas do subgrafo do pacote (nós, arestas, tipos, Controllers, Services, Repositories e grau médio). As contagens e a severidade das violações ficam de fora das entradas, para que o modelo aprenda a partir da estrutura do pacote e não apenas repita o resultado das regras. As violações só aparecem de forma indireta, como nós do subgrafo (1,2\% dos nós contados); sem elas, o mesmo modelo mudaria a classificação de 0,2\% dos pacotes. Antes do treino, cada medida é padronizada, isto é, subtraída da média e dividida pelo desvio-padrão calculados no conjunto de treino, para que todas fiquem na mesma escala. Os pesos do modelo são ajustados por gradiente descendente em lote: a cada época, uma passagem completa pelos dados de treino, os pesos são corrigidos na direção que mais reduz o erro. O treino usa 600 épocas e taxa de aprendizado 0,08, que define o tamanho de cada correção. A regularização L2 (0,01) penaliza pesos muito grandes e reduz o risco de o modelo decorar os dados de treino. Como os pacotes de alto risco são apenas um terço do total, os erros nessa classe recebem peso maior, para que as duas classes influenciem o ajuste por igual. Por fim, a função de custo da regressão logística é convexa, ou seja, tem um único ponto de mínimo, e o treino converge para ele sem o risco de ficar preso em uma solução pior. Por isso não foi usada a parada antecipada, técnica que interrompe o treino quando o desempenho na validação para de melhorar.
+Com o rótulo definido, o modelo de risco foi construído com regressão logística, técnica que combina as medidas de entrada em uma soma ponderada e a transforma em uma probabilidade entre 0 e 1, neste caso a probabilidade de o pacote ser de alto risco. As entradas são 11 medidas estruturais (Tabela~\ref{tab:medidas}): fan-in, fan-out, classes em ciclo, dependências cruzadas e sete medidas do subgrafo do pacote (nós, arestas, tipos, Controllers, Services, Repositories e grau médio). As contagens e a severidade das violações ficam de fora das entradas, para que o modelo aprenda a partir da estrutura do pacote e não apenas repita o resultado das regras. As violações só aparecem de forma indireta, como nós do subgrafo (1,2\% dos nós contados); sem elas, o mesmo modelo mudaria a classificação de 0,2\% dos pacotes. Antes do treino, cada medida é padronizada, isto é, subtraída da média e dividida pelo desvio-padrão calculados no conjunto de treino, para que todas fiquem na mesma escala. Os pesos do modelo são ajustados por gradiente descendente em lote: a cada época, uma passagem completa pelos dados de treino, os pesos são corrigidos na direção que mais reduz o erro. O treino usa 600 épocas e taxa de aprendizado 0,08, que define o tamanho de cada correção. A regularização L2 (0,01) penaliza pesos muito grandes e reduz o risco de o modelo decorar os dados de treino. Como os pacotes de alto risco são apenas um terço do total, os erros nessa classe recebem peso maior, para que as duas classes influenciem o ajuste por igual. Por fim, a função de custo da regressão logística é convexa, ou seja, tem um único ponto de mínimo, e o treino converge para ele sem o risco de ficar preso em uma solução pior. Por isso não foi usada a parada antecipada, técnica que interrompe o treino quando o desempenho na validação para de melhorar.
 
-\needspace{6\baselineskip}
-\textbf{Tabela 3.} Medidas estruturais utilizadas como entrada para o modelo de regressão logística.
-
-{\footnotesize
-\begin{center}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{8.1cm}>{\raggedleft\arraybackslash}p{1.1cm}@{}}
-\toprule\noalign{}
-\textbf{Medida} & \textbf{Origem} & \textbf{O que mede} & \textbf{Peso} \\
-\midrule\noalign{}
+\begin{table}[htbp]
+\centering
+\caption{Medidas estruturais utilizadas como entrada para o modelo de regressão logística.}
+\label{tab:medidas}
+{\letraonze
+\begin{tabular}{L{3.2cm}|L{3.0cm}|L{8.3cm}|R{1.3cm}}
+\hline
+\cab{Medida} & \cab{Origem} & \cab{O que mede} & \cab{Peso} \\
+\hline
 Fan-in ($C_a$) & métricas do pacote (Cypher) & Classes de outros pacotes que dependem de alguma classe do pacote (acoplamento aferente) & 0,07 \\
-\rowcolor{cLavanda!35}Fan-out ($C_e$) & métricas do pacote (Cypher) & Soma, para cada classe do pacote, das classes de outros pacotes das quais ela depende (acoplamento eferente) & 0,95 \\
+\hline
+Fan-out ($C_e$) & métricas do pacote (Cypher) & Soma, para cada classe do pacote, das classes de outros pacotes das quais ela depende (acoplamento eferente) & 0,95 \\
+\hline
 Classes em ciclo & métricas do pacote (Cypher) & Classes do pacote que participam de um ciclo de dependências de até cinco classes & 0,46 \\
-\rowcolor{cLavanda!35}Dependências cruzadas & métricas do pacote (Cypher) & Pacotes distintos do projeto dos quais o pacote depende & 2,86 \\
+\hline
+Dependências cruzadas & métricas do pacote (Cypher) & Pacotes distintos do projeto dos quais o pacote depende & 2,86 \\
+\hline
 Nós & subgrafo do pacote & Elementos do pacote no grafo (tipos, métodos, campos e construtores), mais as violações e o nó de métricas do pacote & 0,01 \\
-\rowcolor{cLavanda!35}Arestas & subgrafo do pacote & Relações cujas duas pontas estão dentro do pacote & $-$0,02 \\
+\hline
+Arestas & subgrafo do pacote & Relações cujas duas pontas estão dentro do pacote & $-$0,02 \\
+\hline
 Tipos & subgrafo do pacote & Classes, interfaces e enumerações do pacote & 0,01 \\
-\rowcolor{cLavanda!35}Controllers & subgrafo do pacote & Classes anotadas com @Controller ou @RestController & $-$0,05 \\
+\hline
+Controllers & subgrafo do pacote & Classes anotadas com @Controller ou @RestController & $-$0,05 \\
+\hline
 Services & subgrafo do pacote & Classes anotadas com @Service & 0,00 \\
-\rowcolor{cLavanda!35}Repositories & subgrafo do pacote & Classes anotadas com @Repository & $-$0,03 \\
+\hline
+Repositories & subgrafo do pacote & Classes anotadas com @Repository & $-$0,03 \\
+\hline
 Grau médio & subgrafo do pacote & Média de conexões por elemento: $2 \times \text{arestas} / \text{nós}$ & 0,54 \\
-\bottomrule\noalign{}
-\multicolumn{4}{@{}p{\linewidth}@{}}{\scriptsize Pesos da regressão logística sobre as entradas padronizadas (média 0 e desvio 1 no treino): quanto maior o valor absoluto, maior a influência; peso positivo aumenta a probabilidade de alto risco. As medidas do subgrafo incluem os subpacotes do pacote.}
-\end{tabular}
-\end{center}
-}
+\hline
+\multicolumn{4}{@{}p{16.6cm}@{}}{\letradez Pesos da regressão logística sobre as entradas padronizadas (média 0 e desvio 1 no treino): quanto maior o valor absoluto, maior a influência; peso positivo aumenta a probabilidade de alto risco. As medidas do subgrafo incluem os subpacotes do pacote.} \\
+\end{tabular}}
+\fonte{elaborado pelos autores.}
+\end{table}
 
-Para treinar e avaliar o modelo, os projetos foram divididos em três grupos: 70\% para treino, usados para ajustar os pesos; 15\% para validação, usados para escolher o limiar de decisão; e 15\% para teste, guardados até o fim e usados apenas para medir o desempenho final. A divisão foi feita por projeto, e não por pacote, de modo que todos os pacotes de um mesmo projeto ficam no mesmo grupo. Pacotes de um mesmo projeto costumam ser parecidos, e misturá-los entre treino e teste deixaria o modelo ser avaliado em dados quase iguais aos que já viu. A divisão também foi estratificada: cada projeto foi classificado pela classe de risco mais comum entre seus pacotes, e cada grupo recebeu uma parcela proporcional de projetos de cada classe, para que os três tenham uma composição parecida. O sorteio usou a semente 42, valor fixo que faz a mesma divisão se repetir sempre que o treino é refeito. O modelo devolve uma probabilidade para cada pacote, e é preciso um limiar a partir do qual o pacote é considerado de alto risco. Esse limiar foi escolhido no conjunto de validação, buscando o maior recall (a fração dos pacotes de alto risco que o modelo encontra) com precisão de ao menos 80\% (pelo menos 80\% dos pacotes apontados são de fato de alto risco). O valor obtido foi 0,356.
+Para treinar e avaliar o modelo, os projetos foram divididos em três grupos: 70\% para treino, usados para ajustar os pesos; 15\% para validação, usados para escolher o limiar de decisão; e 15\% para teste, guardados até o fim e usados apenas para medir o desempenho final. A divisão foi feita por projeto, e não por pacote, de modo que todos os pacotes de um mesmo projeto ficam no mesmo grupo. Pacotes de um mesmo projeto costumam ser parecidos, e misturá-los entre treino e teste deixaria o modelo ser avaliado em dados quase iguais aos que já viu. A divisão também foi estratificada: cada projeto foi classificado pela classe de risco mais comum entre seus pacotes, e cada grupo recebeu uma parcela proporcional de projetos de cada classe, para que os três tenham uma composição parecida. O sorteio usou a semente 42, valor fixo que faz a mesma divisão se repetir sempre que o treino é refeito. O modelo devolve uma probabilidade para cada pacote, e é preciso um limiar a partir do qual o pacote é considerado de alto risco. Esse limiar foi escolhido no conjunto de validação, buscando o maior recall (a fração dos pacotes de alto risco que o modelo encontra) com precisão de ao menos 80\% (pelo menos 80\% dos pacotes apontados são de fato de alto risco). O valor obtido foi 0,356. A Figura~\ref{fig:fluxo-treinamento} mostra a execução dessas etapas pelo sistema web, do pedido de retreino à ativação do modelo.
+
+\begin{figure}[htbp]
+\centering
+\caption{Fluxo do treinamento do modelo de risco no sistema web, do pedido de retreino à ativação do novo modelo.}
+\label{fig:fluxo-treinamento}
+\esquema{fig_fluxo_treinamento}
+\fonte{elaborado pelos autores.}
+\end{figure}
 
 Na fase de otimização multiobjetivo, cada solução do NSGA-II é um vetor binário, em que cada posição (gene) representa um pacote candidato e o valor 1 indica que o pacote será refatorado. São candidatos os pacotes com violações e os pacotes com alto risco previsto; nos pacotes que apenas agrupam subpacotes, o risco previsto é ignorado, porque suas medidas incluem as dos subpacotes e superestimam sua importância e peso para uma refatoração. O esforço de um plano é a fração das linhas de código do projeto contidas nos pacotes escolhidos, uma estimativa simples do trabalho de refatoração que permanece comparável entre projetos de tamanhos diferentes. O benefício combina duas fontes de informação, ambas normalizadas pelo total do projeto:
 \begin{align}
@@ -315,104 +353,111 @@ Na fase de otimização multiobjetivo, cada solução do NSGA-II é um vetor bin
 \end{align}
 em que $T$ é o conjunto de todos os pacotes do projeto, $S_p$ a severidade ponderada do pacote $p$ (Equação~\ref{eq:severidade}), $\hat{y}_p$ a probabilidade de alto risco prevista pelo modelo e $t_p$ o tamanho do pacote em linhas de código. $B_V$ é a fração da severidade das violações que o plano cobre, ou seja, os problemas concretos apontados pelas regras. $B_R$ é a fração do risco estrutural coberta; nela, o risco é multiplicado pelo tamanho porque um pacote arriscado com mais código expõe mais o sistema. Usou-se $\alpha = 0{,}5$, o mesmo peso para as duas fontes, por não haver evidência que justifique privilegiar uma delas; se uma das fontes é nula no projeto, usa-se apenas a outra. A formulação foi escolhida por ser simples e explicável: cada pacote contribui com uma parcela fixa do total, as frações ficam entre 0 e 1 e são comparáveis entre projetos, e todos os valores vêm das regras, do modelo ou do grafo, sem fatores arbitrários. O NSGA-II minimiza o problema restante, $1 - B(P)$, e o esforço, $E(P)$.
 
-A cada geração, o NSGA-II seleciona os pais por torneio, favorecendo os planos das melhores frentes e, em caso de empate, os de regiões menos povoadas, para manter a diversidade. Em seguida, combina os pais por cruzamento de um ponto (probabilidade 0,9), inverte cada gene com probabilidade $1/n$, sendo $n$ o número de candidatos, e mantém os melhores planos entre pais e filhos (elitismo). Conforme o número de candidatos, a população varia de 50 a 200 planos e o número de gerações, de 50 a 300. Da frente final, a ferramenta recomenda o ponto de joelho, a partir do qual mais benefício passa a custar esforço desproporcional (Satopää et al., 2011), e o melhor plano com até 20\% de esforço.
+A cada geração, o NSGA-II seleciona os pais por torneio, favorecendo os planos das melhores frentes e, em caso de empate, os de regiões menos povoadas, para manter a diversidade. Em seguida, combina os pais por cruzamento de um ponto (probabilidade 0,9), inverte cada gene com probabilidade $1/n$, sendo $n$ o número de candidatos, e mantém os melhores planos entre pais e filhos (elitismo). Conforme o número de candidatos, a população varia de 50 a 200 planos e o número de gerações, de 50 a 300. Da frente final, a ferramenta recomenda o ponto de joelho, a partir do qual mais benefício passa a custar esforço desproporcional (SATOPÄÄ \emph{et al.}, 2011), e o melhor plano com até 20\% de esforço.
 
-Definida a abordagem, a avaliação cobriu três frentes: a concentração das violações, o modelo de risco e a otimização. Para verificar se as violações se concentram em poucos pacotes, mediu-se, em cada projeto com ao menos cinco pacotes e alguma violação, a fração da severidade contida nos 20\% de pacotes mais graves, com interpolação quando 20\% não corresponde a um número inteiro de pacotes. O resultado foi comparado com duas referências: a fração das linhas de código nesses mesmos pacotes, para descartar um simples efeito de tamanho, e um modelo nulo que distribui as violações ao acaso, de forma proporcional ao tamanho dos pacotes (média de 20 sorteios por projeto). A diferença entre a concentração real e a do modelo nulo foi avaliada com o teste de Wilcoxon (Wilcoxon, 1945), que compara os valores projeto a projeto sem supor distribuição normal. Para confirmar que a conclusão não depende de uma regra específica, a análise foi repetida sem a MVC14 (a regra mais frequente), sem SG\_06 e SG\_11 (as regras Singleton mais amplas), só com violações HIGH e só com violações de camadas.
+Definida a abordagem, a avaliação cobriu três frentes: a concentração das violações, o modelo de risco e a otimização. Para verificar se as violações se concentram em poucos pacotes, mediu-se, em cada projeto com ao menos cinco pacotes e alguma violação, a fração da severidade contida nos 20\% de pacotes mais graves, com interpolação quando 20\% não corresponde a um número inteiro de pacotes. O resultado foi comparado com duas referências: a fração das linhas de código nesses mesmos pacotes, para descartar um simples efeito de tamanho, e um modelo nulo que distribui as violações ao acaso, de forma proporcional ao tamanho dos pacotes (média de 20 sorteios por projeto). A diferença entre a concentração real e a do modelo nulo foi avaliada com o teste de Wilcoxon (WILCOXON, 1945), que compara os valores projeto a projeto sem supor distribuição normal. Para confirmar que a conclusão não depende de uma regra específica, a análise foi repetida sem a MVC14 (a regra mais frequente), sem SG\_06 e SG\_11 (as regras Singleton mais amplas), só com violações HIGH e só com violações de camadas.
 
-Quanto ao modelo de risco, foram medidas no conjunto de teste a acurácia, a precisão, o recall, o F1 e a PR-AUC, esta última adequada a classes desequilibradas (Saito \& Rehmsmeier, 2015). Os intervalos de confiança de 95\% (IC 95\%) foram obtidos por \emph{bootstrap} (Efron \& Tibshirani, 1993), técnica que estima a incerteza de um resultado sem coletar novos dados: os projetos são sorteados com reposição, formando novas amostras do mesmo tamanho, a medida é recalculada em cada amostra (1.000 amostras para as medidas do modelo) e o intervalo reúne os 95\% centrais dos valores obtidos. Duas linhas de base mostram quanto do rótulo é explicado diretamente pelas entradas: a regra "três ou mais dependências cruzadas ou alguma classe em ciclo" e a parte estrutural do índice. Para medir a utilidade do risco na localização de violações, os pacotes de cada projeto de teste foram ordenados pelo risco previsto, pelo tamanho em linhas de código, ao acaso e pela severidade real (ótimo). Em cada ordenação, mediram-se a fração da severidade capturada pelos 20\% iniciais e o Popt (Mende \& Koschke, 2010), que resume em um único número a curva de severidade encontrada à medida que os pacotes são inspecionados: 1 corresponde à ordem ótima e 0, à pior ordem possível.
+Quanto ao modelo de risco, foram medidas no conjunto de teste a acurácia, a precisão, o recall, o F1 e a PR-AUC, esta última adequada a classes desequilibradas (SAITO E REHMSMEIER, 2015). Os intervalos de confiança de 95\% (IC 95\%) foram obtidos por \emph{bootstrap} (EFRON E TIBSHIRANI, 1993), técnica que estima a incerteza de um resultado sem coletar novos dados: os projetos são sorteados com reposição, formando novas amostras do mesmo tamanho, a medida é recalculada em cada amostra (1.000 amostras para as medidas do modelo) e o intervalo reúne os 95\% centrais dos valores obtidos. Duas linhas de base mostram quanto do rótulo é explicado diretamente pelas entradas: a regra “três ou mais dependências cruzadas ou alguma classe em ciclo” e a parte estrutural do índice. Para medir a utilidade do risco na localização de violações, os pacotes de cada projeto de teste foram ordenados pelo risco previsto, pelo tamanho em linhas de código, ao acaso e pela severidade real (ótimo). Em cada ordenação, mediram-se a fração da severidade capturada pelos 20\% iniciais e o Popt (MENDE E KOSCHKE, 2010), que resume em um único número a curva de severidade encontrada à medida que os pacotes são inspecionados: 1 corresponde à ordem ótima e 0, à pior ordem possível.
 
-Para a otimização, o NSGA-II foi executado nos 147 projetos de teste, e a qualidade das frentes foi verificada de duas formas. Em projetos com até 16 candidatos, existem no máximo $2^{16} = 65.536$ planos possíveis, e todos podem ser avaliados; assim, obteve-se a frente exata, que foi comparada com a encontrada pelo NSGA-II. A comparação usou o hipervolume (Zitzler \& Thiele, 1999), a área do gráfico de esforço $\times$ problema restante coberta pela frente até o pior ponto possível, com todo o esforço e nenhum benefício: quanto maior a área, melhor a frente. Acima de 16 candidatos, avaliar todos os planos se torna inviável, e o hipervolume do NSGA-II foi comparado com o de um método guloso, que acumula os pacotes em ordem decrescente de benefício ÷ esforço; a busca também foi repetida com cinco sementes, para verificar se o resultado depende do sorteio inicial. Mediu-se ainda o tempo de execução, com seis projetos processados em paralelo em uma máquina de oito núcleos.
+Para a otimização, o NSGA-II foi executado nos 147 projetos de teste, e a qualidade das frentes foi verificada de duas formas. Em projetos com até 16 candidatos, existem no máximo $2^{16} = 65.536$ planos possíveis, e todos podem ser avaliados; assim, obteve-se a frente exata, que foi comparada com a encontrada pelo NSGA-II. A comparação usou o hipervolume (ZITZLER E THIELE, 1999), a área do gráfico de esforço $\times$ problema restante coberta pela frente até o pior ponto possível, com todo o esforço e nenhum benefício: quanto maior a área, melhor a frente. Acima de 16 candidatos, avaliar todos os planos se torna inviável, e o hipervolume do NSGA-II foi comparado com o de um método guloso, que acumula os pacotes em ordem decrescente de benefício ÷ esforço; a busca também foi repetida com cinco sementes, para verificar se o resultado depende do sorteio inicial. Mediu-se ainda o tempo de execução, com seis projetos processados em paralelo em uma máquina de oito núcleos.
 
-Com o modelo treinado, a abordagem é aplicada a cada projeto de forma independente, da entrada do código à recomendação de refatoração (Figura~\ref{fig:fluxo-abordagem}). A solução é composta por três serviços. Um serviço em Java (Java 25, Spring Boot 4.1.1) analisa o código e constrói o grafo no Neo4j 5.26; um serviço em Python 3.12 calcula o risco e executa o NSGA-II; e uma aplicação web em Go 1.26 orquestra as etapas e apresenta os resultados.
+Com o modelo treinado, a abordagem é aplicada a cada projeto de forma independente, da entrada do código à recomendação de refatoração (Figura~\ref{fig:fluxo-abordagem}). A solução é composta por três serviços. Um serviço em Java (Java 25, Spring Boot 4.1.1) analisa o código e constrói o grafo no Neo4j 5.26; um serviço em Python 3.12 calcula o risco e executa o NSGA-II; e uma aplicação web em Go 1.26 orquestra as etapas e apresenta os resultados. A Figura~\ref{fig:fluxo-analise} detalha a execução de uma análise, do envio do projeto à recomendação.
 
 \begin{figure}[htbp]
 \centering
-\input{figures/fig_fluxo_abordagem.tex}
 \caption{Fluxo da abordagem: análise de um projeto individual, da entrada do código à recomendação de refatoração. As cores indicam o serviço responsável por cada etapa, e a barra inferior representa o sistema web em Go, que orquestra os serviços.}
 \label{fig:fluxo-abordagem}
+\esquema{fig_fluxo_abordagem}
+\fonte{elaborado pelos autores.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\caption{Fluxo da análise de um projeto no sistema web, do envio do projeto à recomendação de refatoração na tela.}
+\label{fig:fluxo-analise}
+\esquema{fig_fluxo_analise}
+\fonte{elaborado pelos autores.}
 \end{figure}
 
 Por fim, para garantir a reprodução, os parâmetros, a divisão e as sementes são fixos. Os scripts de análise leem o corpus e aplicam o modelo treinado, sem retreiná-lo, e gravam todos os números e figuras. O código dos três serviços e dos scripts está disponível no repositório do projeto.
 
-\hypertarget{resultados-e-discussuxe3o}{%
-\section{Resultados e discussão}\label{resultados-e-discussuxe3o}}
+\section{RESULTADOS E DISCUSSÃO}\label{sec:resultados}
 
 Iniciando pelo panorama das violações, a Figura~\ref{fig:regras} mostra a distribuição das 120.951 violações. Práticas do Spring dominam (70,8\%), com destaque para a injeção por campo (44,0\%) e para métodos de leitura e escrita sem @Transactional (17,8\% e 8,8\%). Violações de camada propriamente ditas, como um Controller que usa um Repository, somam 4,0\%. As regras Singleton respondem por 21,1\%, mas a análise revelou que duas delas são amplas demais: SG\_06 marca todo enum e SG\_11 marca toda classe com construtor privado. Esse é um limite das regras discutido adiante.
 
 \begin{figure}[htbp]
 \centering
-\input{figures/fig_regras.tex}
 \caption{Ocorrências por regra no corpus, agrupadas por categoria.}
 \label{fig:regras}
+\grafico{fig_regras}
+\fonte{elaborado pelos autores.}
 \end{figure}
 
-Quanto à concentração das violações, em 891 projetos, os 20\% de pacotes mais graves concentraram, na mediana, 91,7\% da severidade (IC 95\% da mediana: 90,5\% a 92,9\%; quartis: 78,3\% e 98,6\%), e 73,8\% dos projetos passaram de 80\% (Figura~\ref{fig:concentracao}). O tamanho explica parte disso: esses pacotes contêm 44,8\% das linhas de código, e o modelo nulo proporcional ao tamanho produziria uma concentração mediana de 76,4\%. Ainda assim, a concentração real superou a nula em 76,7\% dos projetos, com diferença mediana de 10,3 pontos percentuais (Wilcoxon, $p < 10^{-80}$). A conclusão se mantém, e se fortalece, nas análises de sensibilidade (Tabela 4).
+Quanto à concentração das violações, em 891 projetos, os 20\% de pacotes mais graves concentraram, na mediana, 91,7\% da severidade (IC 95\% da mediana: 90,5\% a 92,9\%; quartis: 78,3\% e 98,6\%), e 73,8\% dos projetos passaram de 80\% (Figura~\ref{fig:concentracao}). O tamanho explica parte disso: esses pacotes contêm 44,8\% das linhas de código, e o modelo nulo proporcional ao tamanho produziria uma concentração mediana de 76,4\%. Ainda assim, a concentração real superou a nula em 76,7\% dos projetos, com diferença mediana de 10,3 pontos percentuais (Wilcoxon, $p < 10^{-80}$). A conclusão se mantém, e se fortalece, nas análises de sensibilidade (Tabela~\ref{tab:sensibilidade}).
 
 \begin{figure}[htbp]
 \centering
-\input{figures/fig_concentracao.tex}
 \caption{Fração acumulada da severidade e das linhas de código por fração de pacotes (mediana e quartis entre projetos).}
 \label{fig:concentracao}
+\grafico{fig_concentracao}
+\fonte{elaborado pelos autores.}
 \end{figure}
 
-\needspace{6\baselineskip}
-\textbf{Tabela 4.} Concentração da severidade nos 20\% de pacotes mais graves, por variante da contagem.
-
-\begin{center}
-\begin{tabular}{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3580}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1852}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1852}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2716}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Variante}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Projetos}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Concentração mediana}
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-\textbf{Projetos acima de 80\%}
-\end{minipage} \\
-\midrule\noalign{}
+\begin{table}[htbp]
+\centering
+\caption{Concentração da severidade nos 20\% de pacotes mais graves, por variante da contagem.}
+\label{tab:sensibilidade}
+{\letraonze
+\begin{tabular}{L{5.8cm}|R{2.6cm}|R{3.6cm}|R{3.8cm}}
+\hline
+\cab{Variante} & \cab{Projetos} & \cab{Concentração mediana} & \cab{Projetos acima de 80\%} \\
+\hline
 Todas as regras & 891 & 91,7\% & 73,8\% \\
+\hline
 Sem MVC14 (injeção por campo) & 870 & 100,0\% & 87,0\% \\
+\hline
 Sem SG\_06 e SG\_11 & 867 & 98,4\% & 87,1\% \\
+\hline
 Só severidade HIGH & 334 & 100,0\% & 99,1\% \\
+\hline
 Só violações de camada & 276 & 100,0\% & 98,9\% \\
-\bottomrule\noalign{}
-\end{tabular}
-\end{center}
+\hline
+\end{tabular}}
+\fonte{elaborado pelos autores.}
+\end{table}
 
-Esse resultado replica para violações arquiteturais a concentração observada para defeitos (Fenton \& Ohlsson, 2000; Boehm \& Basili, 2001; Ostrand et al., 2005). Em termos práticos, uma equipe que inspecione um quinto dos pacotes encontra a maior parte da severidade; em termos de código, porém, isso corresponde a cerca de 45\% das linhas, o que reforça a necessidade de considerar o esforço, como faz o NSGA-II. As variantes mais restritas produzem concentrações próximas de 100\% em parte porque as violações ficam mais raras.
+Esse resultado replica para violações arquiteturais a concentração observada para defeitos (BOEHM E BASILI, 2001; FENTON E OHLSSON, 2000; OSTRAND, WEYUKER E BELL, 2005). Em termos práticos, uma equipe que inspecione um quinto dos pacotes encontra a maior parte da severidade; em termos de código, porém, isso corresponde a cerca de 45\% das linhas, o que reforça a necessidade de considerar o esforço, como faz o NSGA-II. As variantes mais restritas produzem concentrações próximas de 100\% em parte porque as violações ficam mais raras.
 
 Em relação ao desempenho do modelo de risco, no teste (147 projetos, 8.373 pacotes) o modelo obteve acurácia de 90,2\% (IC 95\%: 89,2\% a 91,0\%), precisão de 80,1\% (74,9\% a 83,4\%), recall de 97,6\% (96,2\% a 98,4\%), F1 de 88,0\% (84,3\% a 90,3\%) e PR-AUC de 98,1\% (96,7\% a 98,8\%) (Figura~\ref{fig:pr}). Os valores de treino foram próximos (acurácia de 91,1\% e PR-AUC de 97,6\%), sem sinal de sobreajuste. Excluindo os 17 projetos de teste com estrutura de pacotes quase idêntica à de um projeto de treino (Jaccard $\geq$ 0,8), os resultados praticamente não mudaram (acurácia de 90,0\% e PR-AUC de 98,2\%).
 
 \begin{figure}[htbp]
 \centering
-\input{figures/fig_precisao_recall.tex}
 \caption{Curva precisão × recall no conjunto de teste, com o ponto do limiar calibrado.}
 \label{fig:pr}
+\grafico{fig_precisao_recall}
+\fonte{elaborado pelos autores.}
 \end{figure}
 
-Esses números, no entanto, devem ser lidos com cautela. A regra de uma linha "três ou mais dependências cruzadas ou alguma classe em ciclo" acerta 95,4\% dos rótulos do teste, e a parte estrutural do índice acerta 96,8\%. Com os limites do corpus, três dependências cruzadas sozinhas já ultrapassam o corte de ALTO RISCO, e essa parcela responde por cerca de 78\% do índice médio dos pacotes de alto risco. Os pesos do modelo confirmam a leitura: dependências cruzadas (2,86) e fan-out (0,95) dominam, seguidos pelo grau médio (0,54) e pelas classes em ciclo (0,46). O modelo, portanto, reconstrói um índice que é, em boa parte, função das próprias entradas.
+Esses números, no entanto, devem ser lidos com cautela. A regra de uma linha “três ou mais dependências cruzadas ou alguma classe em ciclo” acerta 95,4\% dos rótulos do teste, e a parte estrutural do índice acerta 96,8\%. Com os limites do corpus, três dependências cruzadas sozinhas já ultrapassam o corte de ALTO RISCO, e essa parcela responde por cerca de 78\% do índice médio dos pacotes de alto risco. Os pesos do modelo confirmam a leitura: dependências cruzadas (2,86) e fan-out (0,95) dominam, seguidos pelo grau médio (0,54) e pelas classes em ciclo (0,46). O modelo, portanto, reconstrói um índice que é, em boa parte, função das próprias entradas.
 
 Por isso a avaliação decisiva é se o risco previsto, que não recebe a contagem nem a severidade das violações, as localiza (Figura~\ref{fig:ganho}). Nos 136 projetos de teste com violações, os 20\% de pacotes de maior risco capturaram, na mediana, 58,2\% da severidade (IC 95\%: 51,6\% a 64,8\%), bem acima do acaso (19,9\%; Wilcoxon, $p < 10^{-20}$) e abaixo do ótimo (88,6\%). Os pacotes marcados como alto risco tinham violação em 50,3\% dos casos, contra 18,5\% dos demais. Porém, ordenar os pacotes apenas pelo número de linhas de código produziu a mesma captura mediana (58,2\%; diferença não significativa, $p = 0{,}54$), Popt semelhante (0,855 contra 0,865) e PR-AUC ligeiramente maior para a presença de violação (0,58 contra 0,56). Para localizar violações, o risco previsto equivale, na prática, a olhar primeiro os pacotes maiores.
 
 \begin{figure}[htbp]
 \centering
-\input{figures/fig_ganho.tex}
 \caption{Fração da severidade encontrada ao inspecionar os pacotes na ordem do risco previsto, do tamanho e da severidade real (mediana dos projetos de teste).}
 \label{fig:ganho}
+\grafico{fig_ganho}
+\fonte{elaborado pelos autores.}
 \end{figure}
 
-Esse resultado não invalida a abordagem, mas delimita o papel de cada componente. A localização exata das violações é feita pelas regras; o modelo resume um risco estrutural, interpretável fator a fator, que inclui pacotes sem violação. Dos 21.739 pacotes de alto risco do corpus, 43,7\% não têm violação, e 37,6\% do total estão nessa classe por dependerem de três ou mais pacotes (Figura~\ref{fig:alto-risco}). Acoplamento excessivo e ciclos são sintomas estruturais de erosão reconhecidos na literatura (Martin, 2003; Melton \& Tempero, 2007; Li et al., 2022), não capturados pelas regras MVC e Singleton. Ao mesmo tempo, 60,2\% dos pacotes com violação são de alto risco e só 6,9\% são de baixo risco, o que mostra que as duas visões se sobrepõem. A escolha de pesos iguais no índice mostrou-se pouco sensível: em 500 sorteios de pesos aleatórios, o conjunto de alto risco manteve semelhança mediana de 0,92 (Jaccard) com o original.
+Esse resultado não invalida a abordagem, mas delimita o papel de cada componente. A localização exata das violações é feita pelas regras; o modelo resume um risco estrutural, interpretável fator a fator, que inclui pacotes sem violação. Dos 21.739 pacotes de alto risco do corpus, 43,7\% não têm violação, e 37,6\% do total estão nessa classe por dependerem de três ou mais pacotes (Figura~\ref{fig:alto-risco}). Acoplamento excessivo e ciclos são sintomas estruturais de erosão reconhecidos na literatura (LI \emph{et al.}, 2022; MARTIN, 2003; MELTON E TEMPERO, 2007), não capturados pelas regras MVC e Singleton. Ao mesmo tempo, 60,2\% dos pacotes com violação são de alto risco e só 6,9\% são de baixo risco, o que mostra que as duas visões se sobrepõem. A escolha de pesos iguais no índice mostrou-se pouco sensível: em 500 sorteios de pesos aleatórios, o conjunto de alto risco manteve semelhança mediana de 0,92 (Jaccard) com o original.
 
 \begin{figure}[htbp]
 \centering
-\input{figures/fig_alto_risco.tex}
 \caption{Pacotes de alto risco do corpus, separados entre os que têm violação e o motivo estrutural dos que não têm.}
 \label{fig:alto-risco}
+\grafico{fig_alto_risco}
+\fonte{elaborado pelos autores.}
 \end{figure}
 
 Quanto à qualidade da otimização, dos 147 projetos de teste, 143 tinham pacotes candidatos (mediana de 8, máximo de 493). Nos 91 projetos com até 16 candidatos, o NSGA-II alcançou em média 99,9\% do hipervolume da frente exata. Ele encontrou, em média, 86\% dos planos dessa frente, e a frente completa em 70\% dos projetos: os planos que faltam ficam muito próximos dos encontrados e quase não alteram a área coberta. Nos 52 projetos maiores, o NSGA-II e o método guloso praticamente empataram (razão mediana dos hipervolumes de 1,003; NSGA-II maior ou igual em 54\% dos casos), e o desvio-padrão do hipervolume entre cinco sementes foi de 0,0001 na mediana. O empate é esperado: como benefício e esforço somam pacote a pacote, o problema equivale a uma mochila com dois objetivos, para a qual a ordem gulosa é uma boa aproximação. A vantagem do NSGA-II está em entregar a frente inteira de uma vez e em admitir, no futuro, objetivos não aditivos, como o efeito de refatorar um pacote sobre os que dependem dele.
@@ -421,96 +466,98 @@ No projeto piloto (Figura~\ref{fig:piloto}), com 9 pacotes e 5 candidatos, a fre
 
 \begin{figure}[htbp]
 \centering
-\input{figures/fig_frente_piloto.tex}
 \caption{Frente de Pareto do NSGA-II no projeto piloto, com o plano recomendado (joelho).}
 \label{fig:piloto}
+\grafico{fig_frente_piloto}
+\fonte{elaborado pelos autores.}
 \end{figure}
 
-Quanto ao custo, o tempo da otimização, incluindo a leitura do grafo, teve mediana de 0,6 s e máximo de 22,5 s, com até 493 candidatos (Figura~\ref{fig:tempo}). O tempo cresce com o número de candidatos até cerca de 50 e depois se estabiliza perto de 10 s, porque a população e o número de gerações atingem os tetos de 200 e 300; os maiores tempos vêm, em boa parte, da leitura dos grafos maiores. Os resultados estão alinhados com Wolschick et al. (2024), que encontraram o NSGA-II tão bom ou melhor que o NSGA-III em problemas de até três objetivos.
+Quanto ao custo, o tempo da otimização, incluindo a leitura do grafo, teve mediana de 0,6 s e máximo de 22,5 s, com até 493 candidatos (Figura~\ref{fig:tempo}). O tempo cresce com o número de candidatos até cerca de 50 e depois se estabiliza perto de 10 s, porque a população e o número de gerações atingem os tetos de 200 e 300; os maiores tempos vêm, em boa parte, da leitura dos grafos maiores. Os resultados estão alinhados com Wolschick \emph{et al.} (2024), que encontraram o NSGA-II tão bom ou melhor que o NSGA-III em problemas de até três objetivos.
 
 \begin{figure}[htbp]
 \centering
-\input{figures/fig_tempo.tex}
 \caption{Tempo do NSGA-II por projeto de teste em função do número de pacotes candidatos.}
 \label{fig:tempo}
+\grafico{fig_tempo}
+\fonte{elaborado pelos autores.}
 \end{figure}
 
-Esses resultados, contudo, têm limites. O rótulo é um índice derivado das métricas, não uma medida direta de custo de manutenção, e é dominado pelas dependências cruzadas; por isso o modelo foi avaliado também pela localização das violações. As regras SG\_06 e SG\_11 geram falsos positivos (19,0\% das ocorrências) e, se corrigidas, retirariam 1.331 pacotes (6,1\%) da classe de alto risco; três regras MVC são heurísticas. Os cortes do índice são calculados no corpus inteiro, e há projetos quase duplicados, embora sua exclusão não tenha alterado os resultados. O corpus contém apenas projetos Java Spring de código aberto do GitHub, com as limitações conhecidas desse tipo de amostra (Kalliamvakou et al., 2014). As métricas do modelo vêm de uma única divisão, mitigada pelos intervalos de confiança por reamostragem de projetos.
+Esses resultados, contudo, têm limites. O rótulo é um índice derivado das métricas, não uma medida direta de custo de manutenção, e é dominado pelas dependências cruzadas; por isso o modelo foi avaliado também pela localização das violações. As regras SG\_06 e SG\_11 geram falsos positivos (19,0\% das ocorrências) e, se corrigidas, retirariam 1.331 pacotes (6,1\%) da classe de alto risco; três regras MVC são heurísticas. Os cortes do índice são calculados no corpus inteiro, e há projetos quase duplicados, embora sua exclusão não tenha alterado os resultados. O corpus contém apenas projetos Java Spring de código aberto do GitHub, com as limitações conhecidas desse tipo de amostra (KALLIAMVAKOU \emph{et al.}, 2014). As métricas do modelo vêm de uma única divisão, mitigada pelos intervalos de confiança por reamostragem de projetos.
 
-\hypertarget{conclusuxe3o}{%
-\section{Conclusão}\label{conclusuxe3o}}
+\section{CONSIDERAÇÕES FINAIS}\label{sec:consideracoes}
 
 Este trabalho apresentou uma abordagem automatizada para priorizar a manutenção arquitetural de sistemas Java Spring e a avaliou em 978 projetos. As violações arquiteturais se concentram em poucos pacotes: os 20\% mais graves reúnem, na mediana, 91,7\% da severidade, acima do que o tamanho dos pacotes explica. O modelo de risco atinge PR-AUC de 98,1\%, mas esse desempenho reflete a reconstrução de um índice estrutural; para localizar violações, ele supera amplamente o acaso e equivale a ordenar os pacotes por tamanho. O NSGA-II alcança 99,9\% do hipervolume da frente exata quando ela pode ser enumerada, empata com um método guloso nos projetos grandes, é estável entre sementes e produz planos interpretáveis em segundos.
 
 As contribuições são o pipeline reprodutível, a evidência em larga escala da concentração de violações arquiteturais, a formulação custo versus benefício verificada do NSGA-II e o alerta metodológico de que a acurácia contra um rótulo derivado das próprias entradas não mede a utilidade de um modelo de risco. As principais limitações são o rótulo estrutural, o excesso de alcance de duas regras Singleton e a restrição a projetos de código aberto.
 
-Como trabalhos futuros, propõem-se: treinar o modelo com um rótulo baseado apenas nas violações e compará-lo com o tamanho; corrigir as regras SG\_06 e SG\_11; dividir o corpus por dono do repositório; avaliar a ferramenta em projetos fora do corpus e em sistemas de empresas; e incorporar a preferência do arquiteto durante a busca, como no operador interativo de Rosa et al.~(2022).
+Como trabalhos futuros, propõem-se: treinar o modelo com um rótulo baseado apenas nas violações e compará-lo com o tamanho; corrigir as regras SG\_06 e SG\_11; dividir o corpus por dono do repositório; avaliar a ferramenta em projetos fora do corpus e em sistemas de empresas; e incorporar a preferência do arquiteto durante a busca, como no operador interativo de Rosa \emph{et al.} (2022).
 
-\hypertarget{referuxeancias}{%
-\section{Referências}\label{referuxeancias}}
+\section*{REFERÊNCIAS}\label{sec:referencias}
 
-Assunção, W. K. G., Colanzi, T. E., Vergilio, S. R., \& Pozo, A. T. R. (2013). Generating integration test orders for aspect-oriented software with multi-objective algorithms. \emph{Revista de Informática Teórica e Aplicada, 20}(2), 301-327.
+\begin{referencias}
+ASSUNÇÃO, W. K. G.; COLANZI, T. E.; VERGILIO, S. R.; POZO, A. T. R. Generating integration test orders for aspect-oriented software with multi-objective algorithms. \textbf{Revista de Informática Teórica e Aplicada}, v. 20, n. 2, p. 301-327, 2013.
 
-Basili, V. R., Briand, L. C., \& Melo, W. L. (1996). A validation of object-oriented design metrics as quality indicators. \emph{IEEE Transactions on Software Engineering, 22}(10), 751-761. https://doi.org/10.1109/32.544352
+BASILI, V. R.; BRIAND, L. C.; MELO, W. L. A validation of object-oriented design metrics as quality indicators. \textbf{IEEE Transactions on Software Engineering}, v. 22, n. 10, p. 751-761, 1996. DOI: 10.1109/32.544352.
 
-Boehm, B., \& Basili, V. R. (2001). Software defect reduction top 10 list. \emph{Computer, 34}(1), 135-137. https://doi.org/10.1109/2.962984
+BOEHM, B.; BASILI, V. R. Software defect reduction top 10 list. \textbf{Computer}, v. 34, n. 1, p. 135-137, 2001. DOI: 10.1109/2.962984.
 
-Borowski, K., Baliś, B., \& Orzechowski, T. (2024). Semantic Code Graph: an information model to facilitate software comprehension. \emph{IEEE Access, 12}, 27279-27310. https://doi.org/10.1109/ACCESS.2024.3366822
+BOROWSKI, K.; BALIŚ, B.; ORZECHOWSKI, T. Semantic Code Graph: an information model to facilitate software comprehension. \textbf{IEEE Access}, v. 12, p. 27279-27310, 2024. DOI: 10.1109/ACCESS.2024.3366822.
 
-Colanzi, T. E., \& Vergilio, S. R. (2016). A feature-driven crossover operator for multi-objective and evolutionary optimization of product line architectures. \emph{Journal of Systems and Software}. https://doi.org/10.1016/j.jss.2016.02.026
+COLANZI, T. E.; VERGILIO, S. R. A feature-driven crossover operator for multi-objective and evolutionary optimization of product line architectures. \textbf{Journal of Systems and Software}, v. 121, p. 126-143, 2016. DOI: 10.1016/j.jss.2016.02.026.
 
-Crotty, J., \& Horrocks, I. (2017). \emph{Managing legacy system costs: a case study of a meta-assessment model to identify solutions in a large financial services company}. The Open University.
+CROTTY, J.; HORROCKS, I. Managing legacy system costs: a case study of a meta-assessment model to identify solutions in a large financial services company. \textbf{Applied Computing and Informatics}, v. 13, n. 2, p. 175-183, 2017. DOI: 10.1016/j.aci.2016.12.001.
 
-de Silva, L., \& Balasubramaniam, D. (2012). Controlling software architecture erosion: a survey. \emph{Journal of Systems and Software, 85}(1), 132-151. https://doi.org/10.1016/j.jss.2011.07.036
+DE SILVA, L.; BALASUBRAMANIAM, D. Controlling software architecture erosion: a survey. \textbf{Journal of Systems and Software}, v. 85, n. 1, p. 132-151, 2012. DOI: 10.1016/j.jss.2011.07.036.
 
-Deb, K., Pratap, A., Agarwal, S., \& Meyarivan, T. (2002). A fast and elitist multiobjective genetic algorithm: NSGA-II. \emph{IEEE Transactions on Evolutionary Computation, 6}(2), 182-197. https://doi.org/10.1109/4235.996017
+DEB, K.; PRATAP, A.; AGARWAL, S.; MEYARIVAN, T. A fast and elitist multiobjective genetic algorithm: NSGA-II. \textbf{IEEE Transactions on Evolutionary Computation}, v. 6, n. 2, p. 182-197, 2002. DOI: 10.1109/4235.996017.
 
-Duvvur, V. (2023). Cost-benefit analysis of legacy system modernization: a critical evaluation for informed decision-making. \emph{ESP Journal of Engineering \& Technology Advancements, 3}(3), 37-40. https://doi.org/10.56472/25832646/JETA-V3I7P106
+DUVVUR, V. Cost-benefit analysis of legacy system modernization: a critical evaluation for informed decision-making. \textbf{ESP Journal of Engineering \& Technology Advancements}, v. 3, n. 3, p. 37-40, 2023. DOI: 10.56472/25832646/JETA-V3I7P106.
 
-Efron, B., \& Tibshirani, R. J. (1993). \emph{An introduction to the bootstrap}. Chapman \& Hall.
+EFRON, B.; TIBSHIRANI, R. J. \textbf{An introduction to the bootstrap}. New York: Chapman \& Hall, 1993.
 
-Fenton, N. E., \& Ohlsson, N. (2000). Quantitative analysis of faults and failures in a complex software system. \emph{IEEE Transactions on Software Engineering, 26}(8), 797-814. https://doi.org/10.1109/32.879815
+FENTON, N. E.; OHLSSON, N. Quantitative analysis of faults and failures in a complex software system. \textbf{IEEE Transactions on Software Engineering}, v. 26, n. 8, p. 797-814, 2000. DOI: 10.1109/32.879815.
 
-Harman, M. (2007). The current state and future of search based software engineering. In \emph{Future of Software Engineering (FOSE \textquotesingle07)} (pp. 342-357). IEEE. https://doi.org/10.1109/FOSE.2007.29
+HARMAN, M. The current state and future of search based software engineering. In: FUTURE OF SOFTWARE ENGINEERING (FOSE '07), 2007, Minneapolis. \textbf{Proceedings} [...]. [S. l.]: IEEE, 2007. p. 342-357. DOI: 10.1109/FOSE.2007.29.
 
-Harman, M., \& Jones, B. F. (2001). Search-based software engineering. \emph{Information and Software Technology, 43}(14), 833-839. https://doi.org/10.1016/S0950-5849(01)00189-6
+HARMAN, M.; JONES, B. F. Search-based software engineering. \textbf{Information and Software Technology}, v. 43, n. 14, p. 833-839, 2001. DOI: 10.1016/S0950-5849(01)00189-6.
 
-Hu, R. (2023). \emph{An automated approach to check software architecture erosion} {[}Dissertação de mestrado{]}. Eindhoven University of Technology.
+HU, R. \textbf{An automated approach to check software architecture erosion}. 2023. Dissertação (Mestrado) -- Eindhoven University of Technology, Eindhoven, 2023.
 
-Irani, Z., Abril, R. M., Weerakkody, V., Omar, A., \& Sivarajah, U. (2023). The impact of legacy systems on digital transformation in European public administration: lesson learned from a multi case analysis. \emph{Government Information Quarterly}.
+IRANI, Z.; ABRIL, R. M.; WEERAKKODY, V.; OMAR, A.; SIVARAJAH, U. The impact of legacy systems on digital transformation in European public administration: lesson learned from a multi case analysis. \textbf{Government Information Quarterly}, v. 40, n. 1, 101784, 2023. DOI: 10.1016/j.giq.2022.101784.
 
-Kalliamvakou, E., Gousios, G., Blincoe, K., Singer, L., German, D. M., \& Damian, D. (2014). The promises and perils of mining GitHub. In \emph{Proceedings of the 11th Working Conference on Mining Software Repositories} (pp.~92-101). ACM. https://doi.org/10.1145/2597073.2597074
+KALLIAMVAKOU, E.; GOUSIOS, G.; BLINCOE, K.; SINGER, L.; GERMAN, D. M.; DAMIAN, D. The promises and perils of mining GitHub. In: WORKING CONFERENCE ON MINING SOFTWARE REPOSITORIES, 11., 2014, Hyderabad. \textbf{Proceedings} [...]. New York: ACM, 2014. p. 92-101. DOI: 10.1145/2597073.2597074.
 
-Li, R., Liang, P., Soliman, M., \& Avgeriou, P. (2022). Understanding software architecture erosion: a systematic mapping study. \emph{Journal of Software: Evolution and Process, 34}(3), e2423. https://doi.org/10.1002/smr.2423
+LI, R.; LIANG, P.; SOLIMAN, M.; AVGERIOU, P. Understanding software architecture erosion: a systematic mapping study. \textbf{Journal of Software: Evolution and Process}, v. 34, n. 3, e2423, 2022. DOI: 10.1002/smr.2423.
 
-Liu, J., et al.~(2024). 3Erefactor: effective, efficient and executable refactoring recommendation for software architectural consistency. \emph{IEEE Transactions on Software Engineering, 50}(10), 2633-2654. https://doi.org/10.1109/TSE.2024.3449564
+LIU, J.; JIN, W.; ZHOU, J.; FENG, Q.; FAN, M.; WANG, H.; LIU, T. 3Erefactor: effective, efficient and executable refactoring recommendation for software architectural consistency. \textbf{IEEE Transactions on Software Engineering}, v. 50, n. 10, p. 2633-2655, 2024. DOI: 10.1109/TSE.2024.3449564.
 
-Martin, R. C. (2003). \emph{Agile software development: principles, patterns, and practices}. Prentice Hall.
+MARTIN, R. C. \textbf{Agile software development}: principles, patterns, and practices. Upper Saddle River: Prentice Hall, 2003.
 
-Melton, H., \& Tempero, E. (2007). An empirical study of cycles among classes in Java. \emph{Empirical Software Engineering, 12}(4), 389-415.
+MELTON, H.; TEMPERO, E. An empirical study of cycles among classes in Java. \textbf{Empirical Software Engineering}, v. 12, n. 4, p. 389-415, 2007. DOI: 10.1007/s10664-006-9033-1.
 
-Mende, T., \& Koschke, R. (2010). Effort-aware defect prediction models. In \emph{14th European Conference on Software Maintenance and Reengineering} (pp.~107-116). IEEE. https://doi.org/10.1109/CSMR.2010.18
+MENDE, T.; KOSCHKE, R. Effort-aware defect prediction models. In: EUROPEAN CONFERENCE ON SOFTWARE MAINTENANCE AND REENGINEERING, 14., 2010, Madrid. \textbf{Proceedings} [...]. [S. l.]: IEEE, 2010. p. 107-116. DOI: 10.1109/CSMR.2010.18.
 
-Ostrand, T. J., Weyuker, E. J., \& Bell, R. M. (2005). Predicting the location and number of faults in large software systems. \emph{IEEE Transactions on Software Engineering, 31}(4), 340-355. https://doi.org/10.1109/TSE.2005.49
+OSTRAND, T. J.; WEYUKER, E. J.; BELL, R. M. Predicting the location and number of faults in large software systems. \textbf{IEEE Transactions on Software Engineering}, v. 31, n. 4, p. 340-355, 2005. DOI: 10.1109/TSE.2005.49.
 
-Oyetoyan, T. D., Cruzes, D. S., \& Conradi, R. (2013). A study of cyclic dependencies on defect profile of software components. \emph{Journal of Systems and Software, 86}(12), 3162-3182.
+OYETOYAN, T. D.; CRUZES, D. S.; CONRADI, R. A study of cyclic dependencies on defect profile of software components. \textbf{Journal of Systems and Software}, v. 86, n. 12, p. 3162-3182, 2013. DOI: 10.1016/j.jss.2013.07.039.
 
-Perry, D. E., \& Wolf, A. L. (1992). Foundations for the study of software architecture. \emph{ACM SIGSOFT Software Engineering Notes, 17}(4), 40-52. https://doi.org/10.1145/141874.141884
+PERRY, D. E.; WOLF, A. L. Foundations for the study of software architecture. \textbf{ACM SIGSOFT Software Engineering Notes}, v. 17, n. 4, p. 40-52, 1992. DOI: 10.1145/141874.141884.
 
-Rosa, C. T., Freire, W. M., Amaral, A. M. M. M., \& Colanzi, T. E. (2022). Towards an interactive ranking operator for NSGA-II. In \emph{Genetic and Evolutionary Computation Conference Companion (GECCO \textquotesingle22 Companion)}. ACM. https://doi.org/10.1145/3520304.3529041
+ROSA, C. T.; FREIRE, W. M.; AMARAL, A. M. M. M.; COLANZI, T. E. Towards an interactive ranking operator for NSGA-II. In: GENETIC AND EVOLUTIONARY COMPUTATION CONFERENCE (GECCO '22), 2022, Boston. \textbf{Companion Proceedings} [...]. New York: ACM, 2022. p. 794-797. DOI: 10.1145/3520304.3529041.
 
-Saito, T., \& Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. \emph{PLOS ONE, 10}(3), e0118432. https://doi.org/10.1371/journal.pone.0118432
+SAITO, T.; REHMSMEIER, M. The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. \textbf{PLOS ONE}, v. 10, n. 3, e0118432, 2015. DOI: 10.1371/journal.pone.0118432.
 
-Satopää, V., Albrecht, J., Irwin, D., \& Raghavan, B. (2011). Finding a "kneedle" in a haystack: detecting knee points in system behavior. In \emph{31st International Conference on Distributed Computing Systems Workshops} (pp.~166-171). IEEE. https://doi.org/10.1109/ICDCSW.2011.20
+SATOPÄÄ, V.; ALBRECHT, J.; IRWIN, D.; RAGHAVAN, B. Finding a “kneedle” in a haystack: detecting knee points in system behavior. In: INTERNATIONAL CONFERENCE ON DISTRIBUTED COMPUTING SYSTEMS WORKSHOPS, 31., 2011, Minneapolis. \textbf{Proceedings} [...]. [S. l.]: IEEE, 2011. p. 166-171. DOI: 10.1109/ICDCSW.2011.20.
 
-Venâncio, A. L. A. C., Brezinski, G. L., Leal, G. S. S., Loures, E. F. R., \& Deschamps, F. (2022). Digital transformation in maintenance: interoperability-based adequacy aiming smart legacy systems.
+VENÂNCIO, A. L. A. C.; BREZINSKI, G. L.; LEAL, G. S. S.; LOURES, E. F. R.; DESCHAMPS, F. Digital transformation in maintenance: interoperability-based adequacy aiming smart legacy systems. \textbf{Production}, v. 33, e20220098, 2023. DOI: 10.1590/0103-6513.20220098.
 
-Wilcoxon, F. (1945). Individual comparisons by ranking methods. \emph{Biometrics Bulletin, 1}(6), 80-83. https://doi.org/10.2307/3001968
+WILCOXON, F. Individual comparisons by ranking methods. \textbf{Biometrics Bulletin}, v. 1, n. 6, p. 80-83, 1945. DOI: 10.2307/3001968.
 
-Wolschick, L., Gonçalves, P. C., Choma Neto, J., Freire, W. M., Amaral, A. M. M. M., \& Colanzi, T. E. (2024). Evaluating the performance of NSGA-II and NSGA-III on product line architecture design. In \emph{Anais do XVIII Simpósio Brasileiro de Componentes, Arquiteturas e Reutilização de Software (SBCARS 2024)}. SBC.
+WOLSCHICK, L.; GONÇALVES, P. C.; CHOMA NETO, J.; FREIRE, W. M.; AMARAL, A. M. M. M.; COLANZI, T. E. Evaluating the performance of NSGA-II and NSGA-III on product line architecture design. In: SIMPÓSIO BRASILEIRO DE COMPONENTES, ARQUITETURAS E REUTILIZAÇÃO DE SOFTWARE (SBCARS), 18., 2024, Curitiba. \textbf{Anais} [...]. Porto Alegre: Sociedade Brasileira de Computação, 2024. p. 11-20. DOI: 10.5753/sbcars.2024.3830.
 
-Zimmermann, T., \& Nagappan, N. (2008). Predicting defects using network analysis on dependency graphs. In \emph{Proceedings of the 30th International Conference on Software Engineering} (pp.~531-540). ACM. https://doi.org/10.1145/1368088.1368161
+ZIMMERMANN, T.; NAGAPPAN, N. Predicting defects using network analysis on dependency graphs. In: INTERNATIONAL CONFERENCE ON SOFTWARE ENGINEERING, 30., 2008, Leipzig. \textbf{Proceedings} [...]. New York: ACM, 2008. p. 531-540. DOI: 10.1145/1368088.1368161.
 
-Zitzler, E., \& Thiele, L. (1999). Multiobjective evolutionary algorithms: a comparative case study and the strength Pareto approach. \emph{IEEE Transactions on Evolutionary Computation, 3}(4), 257-271. \href{https://doi.org/10.1109/4235.797969}{\ul{https://doi.org/10.1109/4235.797969}}
+ZITZLER, E.; THIELE, L. Multiobjective evolutionary algorithms: a comparative case study and the strength Pareto approach. \textbf{IEEE Transactions on Evolutionary Computation}, v. 3, n. 4, p. 257-271, 1999. DOI: 10.1109/4235.797969.
+\end{referencias}
 
 \end{document}

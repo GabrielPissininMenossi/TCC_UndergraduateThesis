@@ -1,0 +1,68 @@
+% Fluxo da mineração dos repositórios do GitHub, resumido do fluxograma de TCC_Artigo/fluxos.
+% Dois scripts em Python: o primeiro busca os repositórios e confirma o Spring, o segundo os clona.
+\begin{tikzpicture}
+% ------------------------------------------------------------------------------ Busca
+\def\t{0}
+\ffaixa{\t}{2.0}{cLima}{}{Busca}{script 1}
+\fe{inicio}{1}{\t-0.88}{Início}
+\fp{prepara}{2}{\t-0.88}{cLima}{Prepara a busca}{critérios, chave e o que já foi feito}
+\fp{faixa}{3}{\t-0.88}{cLima}{Escolhe a faixa}{uma de 17 faixas de estrelas: a API dá até 1.000 resultados}
+\fp{pagina}{4}{\t-0.88}{cLima}{Busca a página}{100 resultados, até a décima página}
+\fd{falhou}{5}{\t-0.88}{A busca\\falhou?}
+\fd{outra}{6}{\t-0.88}{Há outra\\página?}
+\node[fnota] (cota) at ({0.5*(\fcol{1}+\fcol{2})+0.3},\t-1.7) {\textbf{Cota da API:} no erro 403, espera e tenta até 8 vezes};
+\node[fconector] (a1) at ({\fcol{3}},\t-1.72) {A};
+\node[fdesvio] (pula) at ({\fcol{5}},\t-1.7) {pula a faixa};
+\draw[fseta] (inicio) -- (prepara);
+\draw[fseta] (prepara) -- (faixa);
+\draw[fseta] (faixa) -- (pagina);
+\draw[fseta] (pagina) -- (falhou);
+\draw[fseta] (falhou) -- node[frotulo, above] {não} (outra);
+\draw[fseta] (falhou) -- node[frotulo, right] {sim} (pula);
+\draw[fseta] (outra.north) -- node[frotulo, right] {sim} ++(0,0.2) -| (pagina.north);
+\draw[fseta] (a1) -- (faixa);
+
+% -------------------------------------------------------------- Confirmação do Spring
+\def\t{-2.3}
+\ffaixa{\t}{2.0}{cLima}{}{Confirmação do Spring}{script 1, para cada resultado}
+\fd{novo}{1}{\t-0.88}{Há resultado\\novo?}
+\fp{build}{2}{\t-0.88}{cLima}{Lê o build}{arquivos do Maven ou do Gradle, pela API}
+\fp{spring}{3}{\t-0.88}{cLima}{Procura o Spring}{spring-boot-starter, io.spring ou org.springframework}
+\fp{grava}{4}{\t-0.88}{cLima}{Grava uma linha}{com ou sem Spring, para não repetir}
+\fd{faixas}{5}{\t-0.88}{Há outra\\faixa?}
+\fe{fim}{6}{\t-0.88}{Fim da mineração\\1.483 candidatos,\\984 com Spring}
+\node[fconector] (a2) at ({\fcol{5}},\t-1.72) {A};
+\draw[fseta] (outra.south) -- node[frotulo, right, pos=0.35] {não} (outra.south |- 0,-2.15) -| (novo.north);
+\draw[fseta] (pula.east) -- (pula.east -| outra.south);
+\draw[fseta] (novo) -- node[frotulo, above] {sim} (build);
+\draw[fseta] (build) -- (spring);
+\draw[fseta] (spring) -- (grava);
+\draw[fseta] (grava.north) |- ($(novo.north)+(0,0.2)$);
+\draw[fseta] (novo.south) -- node[frotulo, right, pos=0.45] {não} (novo.south |- 0,\t-1.8)
+  -| ($(faixas.west)+(-0.22,0)$) -- (faixas.west);
+\draw[fseta] (faixas) -- node[frotulo, above] {não} (fim);
+\draw[fseta] (faixas) -- node[frotulo, right] {sim} (a2);
+
+% ---------------------------------------------------------------------------- Clonagem
+\def\t{-4.6}
+\ffaixa{\t}{2.0}{cLima}{}{Clonagem}{script 2}
+\fe{inicio2}{1}{\t-0.88}{Início}
+\fp{lista}{2}{\t-0.88}{cLima}{Lê a lista}{os com Spring ainda não processados}
+\fd{falta}{3}{\t-0.88}{Falta\\algum?}
+\fp{clona}{4}{\t-0.88}{cLima}{Faz o clone}{seis por vez, só o último \emph{commit}, em até 5 minutos}
+\fd{certo}{5}{\t-0.88}{O clone\\deu certo?}
+\fp{registra}{6}{\t-0.88}{cLima}{Registra o clone}{clonado, com falha ou já existente}
+\fe{fim2}{2}{\t-1.72}{Fim: um projeto por pasta}
+\node[fdesvio] (descarta) at ({\fcol{5}},\t-1.72) {apaga o clone parcial};
+\draw[fseta] (inicio2) -- (lista);
+\draw[fseta] (lista) -- (falta);
+\draw[fseta] (falta) -- node[frotulo, above] {sim} (clona);
+\draw[fseta] (falta.south) -- node[frotulo, right, pos=0.3] {não} (falta.south |- fim2.east) -- (fim2.east);
+\draw[fseta] (clona) -- (certo);
+\draw[fseta] (certo) -- node[frotulo, above] {sim} (registra);
+\draw[fseta] (certo) -- node[frotulo, right] {não} (descarta);
+\draw[fseta] (descarta.east) -| (registra.south);
+\draw[fseta] (registra.north) -- ++(0,0.2) -| (falta.north);
+
+\flegenda{-6.72}{\famostra{cLima}Python, em todos os passos}
+\end{tikzpicture}
